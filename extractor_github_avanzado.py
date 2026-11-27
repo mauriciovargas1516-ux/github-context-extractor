@@ -3,14 +3,14 @@
 extractor_github_avanzado.py — SUPER EXTRACTOR MULTI-REPOSITORIO (PESTAÑA 1)
 - Soporta 4 niveles de profundidad, incluyendo el SUPER EXTRACTOR TOTAL (todo en 1 solo .TXT)
   y el Mapa Arquitectónico con firmas AST para pasar 11+ repositorios sin recortes.
-- Soporta parámetros URL (?repo=NOMBRE_REPO&auto=1) para compilar y disparar la descarga
-  automática del archivo .TXT cuando se invoca desde los botones del README de GitHub.
+- Soporta parámetros URL:
+    ?repo=PROYECTOS-2026&auto=1                     -> Descarga 1 .TXT unificado
+    ?repo=PROYECTOS-2026&parts=3&part=1&auto=1      -> Descarga Parte 1 de 3 (reparto equitativo por peso)
+    ?repo=PROYECTOS-2026&parts=3&part=zip&auto=1    -> Descarga .ZIP con las 3 partes equitativas
+    ?repo=ALL&modo=ast&auto=1                       -> Descarga portafolio completo en Mapa AST
 - Captura repositorios públicos y privados (cuando Modo Admin está activo), Topics,
   visibilidad, archivo principal de entrada y archivos de configuración (.gitignore, .ipynb, etc.).
-- Entrega tabla de peso/tokens por repositorio y 3 formatos de descarga instantáneos:
-  1) 1 solo .TXT maestro unificado.
-  2) .ZIP con 1 .TXT individual por repositorio.
-  3) .ZIP dividido automáticamente en tomos equilibrados (~350 KB por parte).
+- Entrega tabla de peso/tokens por repositorio, botones directos por parte equitativa y 3 descargas base.
 """
 
 import io
@@ -18,6 +18,7 @@ import os
 import re
 import ast
 import json
+import math
 import base64
 import zipfile
 import urllib.parse
@@ -28,6 +29,8 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
+
+HUB_PUBLIC_URL = "https://app-context-extractor-cl8x5kwfdodzvmx7m3vean.streamlit.app/"
 
 EXTENSIONES_TEXTO = (
     ".py", ".md", ".txt", ".toml", ".json", ".yaml", ".yml",
@@ -40,6 +43,23 @@ EXTENSIONES_DATOS_PESADOS = (".csv", ".json", ".txt")
 NOMBRES_CONFIG_ESPECIALES = {
     ".gitignore", "dockerfile", "procfile", "makefile",
     ".dockerignore", ".env.example", "license", "packages.txt"
+}
+
+MODOS_PROFUNDIDAD = [
+    "SUPER EXTRACTOR TOTAL (Todo el código + docs en 1 solo .TXT)",
+    "Código Limpio (Código completo, recorta .csv/.json/.txt pesados)",
+    "Mapa Arquitectónico (11+ repos sin cortes: README + config + firmas AST)",
+    "Solo Auditoría CMS (About + README + requirements + config)",
+]
+
+MAPA_ALIAS_MODO_URL = {
+    "total": MODOS_PROFUNDIDAD[0],
+    "full": MODOS_PROFUNDIDAD[0],
+    "limpio": MODOS_PROFUNDIDAD[1],
+    "clean": MODOS_PROFUNDIDAD[1],
+    "ast": MODOS_PROFUNDIDAD[2],
+    "mapa": MODOS_PROFUNDIDAD[2],
+    "cms": MODOS_PROFUNDIDAD[3],
 }
 
 CATALOGO_COMPLEMENTARIO = {
@@ -311,7 +331,7 @@ def _detectar_entrypoint(rutas_archivos):
 
 
 # ==============================================================================
-# 2. EXTRACTOR DE REPOSITORIO POR NIVEL DE PROFUNDIDAD
+# 2. EXTRACTOR DE REPOSITORIO POR NIVEL DE PROFUNDIDAD + REPARTO EQUITATIVO
 # ==============================================================================
 
 def extraer_repo_segun_modo(
@@ -333,7 +353,7 @@ def extraer_repo_segun_modo(
     visibilidad = "Privado" if repo_info.get("private") else "Público"
     homepage = repo_info.get("homepage") or meta.get("app_url") or "No especificada"
 
-    bloques = [
+    cabecera_meta = [
         f"### REPOSITORIO: {nombre_repo} | {meta['ramo']}",
         f"Categoría: {meta.get('categoria', '-')} | Visibilidad: {visibilidad} | Rama: {rama} | Última actualización: {repo_info.get('updated_at', '-')}",
         f"Contexto / Docente: {meta['docente']}",
@@ -344,13 +364,15 @@ def extraer_repo_segun_modo(
         "-" * 92,
     ]
 
+    lit_txt = ""
     if incluir_literatura and callable(fn_formatear_cuadrilla):
-        lit_txt = fn_formatear_cuadrilla(meta["ramo"])
-        if lit_txt:
-            bloques.append(lit_txt)
+        lit_txt = fn_formatear_cuadrilla(meta["ramo"]) or ""
 
+    inventario_lines = []
+    unidades_archivo = []
     archivos_incluidos = 0
     entrypoint = "-"
+    aviso_zip = ""
 
     try:
         zip_bytes = _descargar_zip_codeload(usuario, nombre_repo, rama_preferida=rama, token=token)
@@ -368,10 +390,10 @@ def extraer_repo_segun_modo(
             rutas_todas = [r for r, _ in archivos_zip]
             entrypoint = _detectar_entrypoint(rutas_todas)
 
-            bloques.append(f"#### INVENTARIO DE ARCHIVOS ({len(archivos_zip)} archivos | Entrypoint: {entrypoint}):")
+            inventario_lines.append(f"#### INVENTARIO DE ARCHIVOS ({len(archivos_zip)} archivos | Entrypoint: {entrypoint}):")
             for ruta_rel, zinfo in archivos_zip:
-                bloques.append(f"  - {ruta_rel} ({zinfo.file_size:,} bytes)")
-            bloques.append("")
+                inventario_lines.append(f"  - {ruta_rel} ({zinfo.file_size:,} bytes)")
+            inventario_lines.append("")
 
             for ruta_rel, zinfo in archivos_zip:
                 if not _es_archivo_extraible(ruta_rel):
@@ -391,28 +413,37 @@ def extraer_repo_segun_modo(
                     raw_bytes = zf.read(zinfo)
                     texto = raw_bytes.decode("utf-8", errors="replace")
                 except Exception as exc:
-                    bloques.append(f"#### ARCHIVO: {nombre_repo}/{ruta_rel}\n[No decodificable: {exc}]\n")
+                    bloque_err = f"#### ARCHIVO: {nombre_repo}/{ruta_rel}\n[No decodificable: {exc}]\n\n"
+                    unidades_archivo.append({
+                        "repo": nombre_repo,
+                        "ruta": f"{nombre_repo}/{ruta_rel}",
+                        "texto": bloque_err,
+                        "bytes": len(bloque_err.encode("utf-8")),
+                    })
                     continue
 
                 if ruta_low.endswith(".ipynb"):
                     texto = _limpiar_notebook_ipynb(texto)
 
+                bloque_txt = None
+
                 if modo_profundidad == "Mapa Arquitectónico (11+ repos sin cortes: README + config + firmas AST)":
                     if ruta_low.endswith(".py"):
-                        bloques.append(f"#### FIRMAS PYTHON (AST): {nombre_repo}/{ruta_rel} ({zinfo.file_size:,} bytes)")
-                        bloques.append("-" * 70)
-                        bloques.append(_extraer_firmas_ast_python(texto))
-                        bloques.append("\n")
-                        archivos_incluidos += 1
+                        bloque_txt = (
+                            f"#### FIRMAS PYTHON (AST): {nombre_repo}/{ruta_rel} ({zinfo.file_size:,} bytes)\n"
+                            + "-" * 70 + "\n"
+                            + _extraer_firmas_ast_python(texto) + "\n\n"
+                        )
                     elif es_meta_core or ruta_low.endswith((".toml", ".yml", ".yaml", ".sql")):
-                        bloques.append(f"#### ARCHIVO: {nombre_repo}/{ruta_rel}")
-                        bloques.append("-" * 70)
-                        bloques.append(texto)
-                        bloques.append("\n")
-                        archivos_incluidos += 1
-                    continue
+                        bloque_txt = (
+                            f"#### ARCHIVO: {nombre_repo}/{ruta_rel}\n"
+                            + "-" * 70 + "\n"
+                            + texto + "\n\n"
+                        )
+                    else:
+                        continue
 
-                if modo_profundidad == "Código Limpio (Código completo, recorta .csv/.json/.txt pesados)":
+                elif modo_profundidad == "Código Limpio (Código completo, recorta .csv/.json/.txt pesados)":
                     if (
                         ruta_low.endswith(EXTENSIONES_DATOS_PESADOS)
                         and base_low not in ("requirements.txt", "packages.txt")
@@ -420,25 +451,41 @@ def extraer_repo_segun_modo(
                     ):
                         lineas = texto.splitlines()
                         muestra = "\n".join(lineas[:40])
-                        bloques.append(
-                            f"#### ARCHIVO (MUESTRA 40/{len(lineas)} líneas): {nombre_repo}/{ruta_rel} ({zinfo.file_size:,} bytes)"
+                        bloque_txt = (
+                            f"#### ARCHIVO (MUESTRA 40/{len(lineas)} líneas): {nombre_repo}/{ruta_rel} ({zinfo.file_size:,} bytes)\n"
+                            + "-" * 70 + "\n"
+                            + muestra
+                            + f"\n\n[... {len(lineas) - 40} líneas adicionales omitidas en Modo Código Limpio ...]\n\n"
                         )
-                        bloques.append("-" * 70)
-                        bloques.append(muestra)
-                        bloques.append(f"\n[... {len(lineas) - 40} líneas adicionales omitidas en Modo Código Limpio ...]\n\n")
-                        archivos_incluidos += 1
-                        continue
 
-                bloques.append(f"#### ARCHIVO: {nombre_repo}/{ruta_rel}")
-                bloques.append("-" * 70)
-                bloques.append(texto)
-                bloques.append("\n")
+                if bloque_txt is None:
+                    bloque_txt = (
+                        f"#### ARCHIVO: {nombre_repo}/{ruta_rel}\n"
+                        + "-" * 70 + "\n"
+                        + texto + "\n\n"
+                    )
+
+                unidades_archivo.append({
+                    "repo": nombre_repo,
+                    "ruta": f"{nombre_repo}/{ruta_rel}",
+                    "texto": bloque_txt,
+                    "bytes": len(bloque_txt.encode("utf-8")),
+                })
                 archivos_incluidos += 1
 
     except Exception as exc_zip:
-        bloques.append(f"[Aviso al extraer {nombre_repo}: {exc_zip}]\n")
+        aviso_zip = f"[Aviso al extraer {nombre_repo}: {exc_zip}]\n"
 
-    texto_repo = "\n".join(bloques)
+    cabecera_compacta = "\n".join(cabecera_meta + inventario_lines)
+    partes_full = list(cabecera_meta)
+    if lit_txt:
+        partes_full.append(lit_txt)
+    partes_full.extend(inventario_lines)
+    if aviso_zip:
+        partes_full.append(aviso_zip)
+    partes_full.extend(u["texto"] for u in unidades_archivo)
+
+    texto_repo = "\n".join(partes_full)
     stats = {
         "Repositorio": nombre_repo,
         "Categoría": meta.get("categoria", "-"),
@@ -448,7 +495,132 @@ def extraer_repo_segun_modo(
         "Tamaño (KB)": round(len(texto_repo.encode("utf-8")) / 1024.0, 1),
         "Tokens Est.": int(len(texto_repo) / 4),
     }
-    return texto_repo, stats
+    meta_pack = {
+        "repo": nombre_repo,
+        "cabecera_compacta": cabecera_compacta,
+        "cuadrilla": lit_txt,
+        "aviso_zip": aviso_zip,
+    }
+    return texto_repo, stats, unidades_archivo, meta_pack
+
+
+def _dividir_unidad_por_lineas(unidad: dict, n_trozos: int) -> list:
+    """Respaldo cuando hay menos archivos que partes solicitadas: parte el archivo más grande por líneas."""
+    lineas = unidad["texto"].splitlines(keepends=True)
+    if len(lineas) <= 1 or n_trozos <= 1:
+        return [unidad]
+    total_b = sum(len(l.encode("utf-8")) for l in lineas)
+    objetivo = max(1, total_b // n_trozos)
+    resultado = []
+    acum = []
+    b_acum = 0
+    idx_sub = 1
+    for lin in lineas:
+        lb = len(lin.encode("utf-8"))
+        if acum and b_acum + lb > objetivo and len(resultado) < n_trozos - 1:
+            txt_s = "".join(acum)
+            if idx_sub > 1:
+                txt_s = f"#### CONTINUACIÓN ({idx_sub}/{n_trozos}): {unidad['ruta']}\n" + "-" * 70 + "\n" + txt_s
+            resultado.append({
+                "repo": unidad["repo"],
+                "ruta": f"{unidad['ruta']} [parte {idx_sub}/{n_trozos}]",
+                "texto": txt_s,
+                "bytes": len(txt_s.encode("utf-8")),
+            })
+            idx_sub += 1
+            acum = [lin]
+            b_acum = lb
+        else:
+            acum.append(lin)
+            b_acum += lb
+    if acum:
+        txt_s = "".join(acum)
+        if idx_sub > 1:
+            txt_s = f"#### CONTINUACIÓN ({idx_sub}/{n_trozos}): {unidad['ruta']}\n" + "-" * 70 + "\n" + txt_s
+        resultado.append({
+            "repo": unidad["repo"],
+            "ruta": f"{unidad['ruta']} [parte {idx_sub}/{n_trozos}]",
+            "texto": txt_s,
+            "bytes": len(txt_s.encode("utf-8")),
+        })
+    return resultado
+
+
+def construir_partes_equitativas(
+    unidades_totales: list,
+    meta_packs: list,
+    encabezado_global: str,
+    fecha_hoy: str,
+    num_partes: int,
+) -> list:
+    """
+    Reparte los archivos equitativamente en `num_partes` archivos .TXT por peso real en bytes
+    (algoritmo greedy bin-packing), evitando cortar archivos .py por la mitad siempre que sea posible.
+    Retorna lista de dicts: [{"parte", "total", "kb", "n_archivos", "archivos", "bytes", "texto"}]
+    """
+    num_partes = max(1, min(int(num_partes), 12))
+    trabajo = list(unidades_totales)
+
+    # Si hay menos archivos que partes pedidas, subdividir el archivo más pesado para no dejar partes vacías
+    while len(trabajo) < num_partes and trabajo:
+        idx_max = max(range(len(trabajo)), key=lambda i: trabajo[i]["bytes"])
+        objetivo_sub = max(2, num_partes - len(trabajo) + 1)
+        trozos = _dividir_unidad_por_lineas(trabajo[idx_max], objetivo_sub)
+        if len(trozos) <= 1:
+            break
+        trabajo.pop(idx_max)
+        trabajo.extend(trozos)
+
+    cubetas = [[] for _ in range(num_partes)]
+    pesos = [0] * num_partes
+
+    for u in sorted(trabajo, key=lambda x: x["bytes"], reverse=True):
+        idx_menor = pesos.index(min(pesos))
+        cubetas[idx_menor].append(u)
+        pesos[idx_menor] += u["bytes"]
+
+    for c in cubetas:
+        c.sort(key=lambda x: (x["repo"].lower(), x["ruta"].lower()))
+
+    # Mapa global de distribución para que cada parte sepa dónde quedó cada archivo
+    resumen_mapa = ["MAPA DE REPARTO EQUITATIVO POR PESO:"]
+    for i_c, c in enumerate(cubetas, start=1):
+        kb_c = pesos[i_c - 1] / 1024.0
+        nombres_c = ", ".join(os.path.basename(x["ruta"]) for x in c)
+        resumen_mapa.append(f"  * Parte {i_c}/{num_partes} (~{kb_c:.1f} KB | {len(c)} archivos): {nombres_c}")
+    bloque_mapa = "\n".join(resumen_mapa) + "\n" + "=" * 94 + "\n\n"
+
+    cabeceras_compactas = "\n".join(mp["cabecera_compacta"] for mp in meta_packs)
+    cuadrillas_p1 = "\n".join(mp["cuadrilla"] for mp in meta_packs if mp.get("cuadrilla"))
+
+    partes_finales = []
+    for i_p, cubeta in enumerate(cubetas, start=1):
+        cab_parte = (
+            "=" * 94 + "\n"
+            f"PARTE {i_p} DE {num_partes} (REPARTO EQUITATIVO) | FECHA: {fecha_hoy} | "
+            f"ARCHIVOS EN ESTA PARTE: {len(cubeta)} DE {len(trabajo)}\n"
+            + "=" * 94 + "\n"
+            + encabezado_global
+            + bloque_mapa
+            + cabeceras_compactas + "\n"
+        )
+        if i_p == 1 and cuadrillas_p1:
+            cab_parte += cuadrillas_p1 + "\n"
+
+        cuerpo_parte = "".join(u["texto"] for u in cubeta)
+        texto_final = cab_parte + cuerpo_parte
+        raw_b = texto_final.encode("utf-8")
+        partes_finales.append({
+            "parte": i_p,
+            "total": num_partes,
+            "kb": round(len(raw_b) / 1024.0, 1),
+            "n_archivos": len(cubeta),
+            "archivos": [u["ruta"] for u in cubeta],
+            "texto": texto_final,
+            "bytes": raw_b,
+        })
+
+    return partes_finales
 
 
 def _crear_zip_por_repo(bloques_por_repo, encabezado_global, fecha_hoy):
@@ -460,58 +632,25 @@ def _crear_zip_por_repo(bloques_por_repo, encabezado_global, fecha_hoy):
     return buf.getvalue()
 
 
-def _crear_zip_en_tomos(bloques_por_repo, encabezado_global, fecha_hoy, max_kb_tomo=350):
-    max_bytes = max_kb_tomo * 1024
-    tomos = []
-    actual = [encabezado_global]
-    bytes_act = len(encabezado_global.encode("utf-8"))
-
-    for r_nom, contenido in bloques_por_repo:
-        c_bytes = len(contenido.encode("utf-8"))
-        if bytes_act + c_bytes > max_bytes and len(actual) > 1:
-            tomos.append("\n".join(actual))
-            actual = [f"CONTINUACIÓN DE EXTRACCIÓN ({fecha_hoy}) — REPOSITORIO: {r_nom}\n" + "=" * 80 + "\n"]
-            bytes_act = len(actual[0].encode("utf-8"))
-
-        if c_bytes > max_bytes:
-            lineas = contenido.splitlines(keepends=True)
-            trozo = []
-            b_trozo = 0
-            parte_r = 1
-            for lin in lineas:
-                lb = len(lin.encode("utf-8"))
-                if b_trozo + lb > max_bytes and trozo:
-                    tomos.append("".join(trozo))
-                    parte_r += 1
-                    cab = f"[CONTINUACIÓN {r_nom} — SUBPARTE {parte_r}]\n"
-                    trozo = [cab, lin]
-                    b_trozo = len(cab.encode("utf-8")) + lb
-                else:
-                    trozo.append(lin)
-                    b_trozo += lb
-            if trozo:
-                actual.append("".join(trozo))
-                bytes_act += b_trozo
-        else:
-            actual.append(contenido)
-            bytes_act += c_bytes
-
-    if actual:
-        tomos.append("\n".join(actual))
-
+def _crear_zip_de_partes(partes_lista: list, base_nombre: str, fecha_hoy: str) -> bytes:
     buf = io.BytesIO()
+    total_p = len(partes_lista)
+    prefijo = re.sub(r"\.txt$", "", base_nombre, flags=re.IGNORECASE)
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
-        total_t = len(tomos)
-        for idx, txt_t in enumerate(tomos, start=1):
-            cab_t = f"=== TOMO {idx} DE {total_t} ({fecha_hoy}) ===\n\n"
-            zf.writestr(f"TOMO_{idx:02d}_DE_{total_t:02d}_{fecha_hoy}.txt", (cab_t + txt_t).encode("utf-8"))
-    return buf.getvalue(), len(tomos)
+        for p in partes_lista:
+            nom_f = f"{prefijo}_PARTE_{p['parte']}_DE_{total_p}.txt"
+            zf.writestr(nom_f, p["bytes"])
+    return buf.getvalue()
 
 
-def _disparar_descarga_automatica_js(bytes_archivo: bytes, nombre_archivo: str):
-    """Dispara automáticamente la descarga del .TXT en el navegador cuando se entra con ?repo=...&auto=1."""
+def _disparar_descarga_automatica_js(
+    bytes_archivo: bytes,
+    nombre_archivo: str,
+    mime_type: str = "text/plain;charset=utf-8",
+):
+    """Dispara automáticamente la descarga en el navegador cuando se entra con ?repo=...&auto=1."""
     b64 = base64.b64encode(bytes_archivo).decode("ascii")
-    nombre_seguro = re.sub(r'[^A-Za-z0-9_.-]+', '_', nombre_archivo)
+    nombre_seguro = re.sub(r"[^A-Za-z0-9_.-]+", "_", nombre_archivo)
     html_dl = f"""
     <!DOCTYPE html>
     <html>
@@ -526,7 +665,7 @@ def _disparar_descarga_automatica_js(bytes_archivo: bytes, nombre_archivo: str):
                 byteNumbers[i] = byteCharacters.charCodeAt(i);
             }}
             const byteArray = new Uint8Array(byteNumbers);
-            const blob = new Blob([byteArray], {{ type: "text/plain;charset=utf-8" }});
+            const blob = new Blob([byteArray], {{ type: "{mime_type}" }});
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.style.display = "none";
@@ -549,6 +688,11 @@ def _disparar_descarga_automatica_js(bytes_archivo: bytes, nombre_archivo: str):
     components.html(html_dl, height=0, width=0)
 
 
+def _nombre_archivo_parte(nombre_base_txt: str, parte: int, total_partes: int) -> str:
+    raiz = re.sub(r"\.txt$", "", nombre_base_txt, flags=re.IGNORECASE)
+    return f"{raiz}_P{parte}de{total_partes}.txt"
+
+
 # ==============================================================================
 # 3. INTERFAZ DE LA PESTAÑA 1 (SUPER EXTRACTOR GITHUB)
 # ==============================================================================
@@ -562,7 +706,7 @@ def renderizar_extractor_github(
     fn_cargar_boveda=None,
 ):
     st.markdown(
-        "<div class='sec-header'>1. SUPER EXTRACTOR GITHUB — TODO EN 1 .TXT, MAPA ARQUITECTÓNICO Y DESCARGA EN TOMOS</div>",
+        "<div class='sec-header'>1. SUPER EXTRACTOR GITHUB — TODO EN 1 .TXT, REPARTO EQUITATIVO EN PARTES Y MAPA AST</div>",
         unsafe_allow_html=True,
     )
 
@@ -583,14 +727,29 @@ def renderizar_extractor_github(
         return
 
     # --------------------------------------------------------------------------
-    # LECTURA DE PARÁMETROS URL (?repo=NOMBRE_REPO&auto=1) DESDE EL README DE GITHUB
+    # LECTURA DE PARÁMETROS URL (?repo=...&parts=3&part=1&modo=total&auto=1)
     # --------------------------------------------------------------------------
     repo_param_raw = str(st.query_params.get("repo", "")).strip()
     auto_param_raw = str(st.query_params.get("auto", "")).strip().lower()
+    parts_param_raw = str(st.query_params.get("parts", "")).strip()
+    part_param_raw = str(st.query_params.get("part", "")).strip().lower()
+    modo_param_raw = str(st.query_params.get("modo", "")).strip().lower()
 
+    try:
+        parts_desde_url = max(1, min(int(parts_param_raw), 12)) if parts_param_raw else 1
+    except ValueError:
+        parts_desde_url = 1
+
+    part_es_zip = (part_param_raw == "zip") or (parts_desde_url > 1 and not part_param_raw)
+    try:
+        part_desde_url = max(1, min(int(part_param_raw), parts_desde_url)) if (part_param_raw and not part_es_zip) else 1
+    except ValueError:
+        part_desde_url = 1
+
+    es_all_url = repo_param_raw.upper() == "ALL"
     mapa_lower_nombres = {n.lower(): n for n in nombres_disp}
     repo_desde_url = None
-    if repo_param_raw:
+    if repo_param_raw and not es_all_url:
         if repo_param_raw.lower() in mapa_lower_nombres:
             repo_desde_url = mapa_lower_nombres[repo_param_raw.lower()]
         elif repo_param_raw in mapa_repos or repo_param_raw in CATALOGO_COMPLEMENTARIO:
@@ -604,9 +763,17 @@ def renderizar_extractor_github(
         "Por Repositorio / Asignatura Específica",
         "Selección Manual Múltiple",
     ]
-    if repo_desde_url and st.session_state.get("ext_last_url_repo") != repo_desde_url:
-        st.session_state["ext_modo_sel"] = "Por Repositorio / Asignatura Específica"
-        st.session_state["ext_last_url_repo"] = repo_desde_url
+
+    firma_url_ui = f"{repo_param_raw}|{modo_param_raw}|{parts_desde_url}|{part_param_raw}"
+    if (repo_desde_url or es_all_url) and st.session_state.get("ext_last_url_sig") != firma_url_ui:
+        st.session_state["ext_modo_sel"] = (
+            "Portafolio Completo (Todos los repos)"
+            if es_all_url
+            else "Por Repositorio / Asignatura Específica"
+        )
+        if modo_param_raw in MAPA_ALIAS_MODO_URL:
+            st.session_state["ext_modo_prof"] = MAPA_ALIAS_MODO_URL[modo_param_raw]
+        st.session_state["ext_last_url_sig"] = firma_url_ui
 
     c_mod, c_prof = st.columns([1.4, 2.6])
     with c_mod:
@@ -619,12 +786,7 @@ def renderizar_extractor_github(
     with c_prof:
         modo_profundidad = st.selectbox(
             "2. Nivel de captura y profundidad:",
-            options=[
-                "SUPER EXTRACTOR TOTAL (Todo el código + docs en 1 solo .TXT)",
-                "Código Limpio (Código completo, recorta .csv/.json/.txt pesados)",
-                "Mapa Arquitectónico (11+ repos sin cortes: README + config + firmas AST)",
-                "Solo Auditoría CMS (About + README + requirements + config)",
-            ],
+            options=MODOS_PROFUNDIDAD,
             key="ext_modo_prof",
         )
 
@@ -666,13 +828,14 @@ def renderizar_extractor_github(
         )
 
     fecha_hoy = datetime.now().strftime("%Y-%m-%d")
+    tag_modo = {
+        MODOS_PROFUNDIDAD[0]: "SUPER_TOTAL",
+        MODOS_PROFUNDIDAD[1]: "CODIGO_LIMPIO",
+        MODOS_PROFUNDIDAD[2]: "MAPA_ARQUITECTURA",
+        MODOS_PROFUNDIDAD[3]: "AUDITORIA_CMS",
+    }[modo_profundidad]
+
     if len(repos_seleccionados) == len(nombres_disp) and len(repos_seleccionados) > 1:
-        tag_modo = {
-            "SUPER EXTRACTOR TOTAL (Todo el código + docs en 1 solo .TXT)": "SUPER_TOTAL",
-            "Código Limpio (Código completo, recorta .csv/.json/.txt pesados)": "CODIGO_LIMPIO",
-            "Mapa Arquitectónico (11+ repos sin cortes: README + config + firmas AST)": "MAPA_ARQUITECTURA",
-            "Solo Auditoría CMS (About + README + requirements + config)": "AUDITORIA_CMS",
-        }[modo_profundidad]
         nombre_sugerido = f"CONTEXTO_PORTAFOLIO_{tag_modo}_{fecha_hoy}.txt"
     elif len(repos_seleccionados) == 1:
         m0 = _obtener_meta_extendida(repos_seleccionados[0], mapa_repos, usuario_gh)
@@ -690,10 +853,10 @@ def renderizar_extractor_github(
         key="ext_fname_out",
     )
 
-    # Detectar si debe ejecutarse automáticamente por venir desde el botón TXT del README (?repo=...&auto=1)
-    firma_auto = f"{repo_desde_url}_{modo_profundidad}"
+    # Detectar disparo automático desde enlaces del README (?repo=...&auto=1 o &parts=N&part=K&auto=1)
+    firma_auto = f"{repo_param_raw}|{modo_profundidad}|{parts_desde_url}|{part_param_raw}"
     ejecutar_auto = bool(
-        repo_desde_url
+        (repo_desde_url or es_all_url)
         and auto_param_raw in ("1", "true", "yes", "si")
         and st.session_state.get("ext_auto_compiled_key") != firma_auto
     )
@@ -706,22 +869,27 @@ def renderizar_extractor_github(
     )
 
     if clic_manual or ejecutar_auto:
-        if not repos_seleccionados:
-            st.warning("Selecciona al menos un repositorio.")
-        else:
-            if ejecutar_auto:
-                repos_seleccionados = [repo_desde_url]
+        if ejecutar_auto:
+            repos_objetivo = list(nombres_disp) if es_all_url else [repo_desde_url]
+            if es_all_url:
+                nombre_final = f"CONTEXTO_PORTAFOLIO_{tag_modo}_{fecha_hoy}.txt"
+            else:
                 m_auto = _obtener_meta_extendida(repo_desde_url, mapa_repos, usuario_gh)
                 nombre_final = f"CONTEXTO_{m_auto['sigla_archivo']}_{fecha_hoy}.txt"
+        else:
+            repos_objetivo = list(repos_seleccionados)
 
+        if not repos_objetivo:
+            st.warning("Selecciona al menos un repositorio.")
+        else:
             lista_resumen = "\n".join(
                 f"  * {r} [{_obtener_meta_extendida(r, mapa_repos, usuario_gh).get('categoria', '-')}] -> "
                 f"{_obtener_meta_extendida(r, mapa_repos, usuario_gh)['ramo']}"
-                for r in repos_seleccionados
+                for r in repos_objetivo
             )
             encabezado = (
                 "=" * 94 + "\n"
-                f"SUPER EXTRACCIÓN DE CONTEXTO ({len(repos_seleccionados)} REPOSITORIOS) — {modo_profundidad}\n"
+                f"SUPER EXTRACCIÓN DE CONTEXTO ({len(repos_objetivo)} REPOSITORIOS) — {modo_profundidad}\n"
                 f"Usuario GitHub: {usuario_gh} | Fecha: {fecha_hoy}\n"
                 "Repositorios incluidos:\n"
                 f"{lista_resumen}\n"
@@ -730,12 +898,14 @@ def renderizar_extractor_github(
 
             bloques_por_repo = []
             filas_stats = []
+            unidades_totales = []
+            meta_packs = []
             barra = st.progress(0.0, text="Descargando repositorios en memoria desde GitHub...")
 
-            for idx, r_nom in enumerate(repos_seleccionados):
-                barra.progress(idx / len(repos_seleccionados), text=f"Procesando {r_nom} ({idx + 1}/{len(repos_seleccionados)})...")
+            for idx, r_nom in enumerate(repos_objetivo):
+                barra.progress(idx / len(repos_objetivo), text=f"Procesando {r_nom} ({idx + 1}/{len(repos_objetivo)})...")
                 r_obj = mapa_objetos.get(r_nom, {"name": r_nom, "default_branch": "main"})
-                txt_r, stat_r = extraer_repo_segun_modo(
+                txt_r, stat_r, unidades_r, meta_r = extraer_repo_segun_modo(
                     usuario=usuario_gh,
                     repo_info=r_obj,
                     mapa_repos=mapa_repos,
@@ -746,11 +916,20 @@ def renderizar_extractor_github(
                 )
                 bloques_por_repo.append((r_nom, txt_r))
                 filas_stats.append(stat_r)
+                unidades_totales.extend(unidades_r)
+                meta_packs.append(meta_r)
 
             if incluir_boveda_moodle and callable(fn_cargar_boveda):
                 nom_bov, txt_bov, _ = fn_cargar_boveda()
                 if txt_bov:
-                    bloques_por_repo.append(("BOVEDA_MOODLE_DESTILADA", f"\n### BÓVEDA MOODLE ({nom_bov})\n" + txt_bov))
+                    b_txt = f"\n### BÓVEDA MOODLE ({nom_bov})\n" + txt_bov
+                    bloques_por_repo.append(("BOVEDA_MOODLE_DESTILADA", b_txt))
+                    unidades_totales.append({
+                        "repo": "BOVEDA_MOODLE_DESTILADA",
+                        "ruta": f"BOVEDA_MOODLE_DESTILADA/{nom_bov}",
+                        "texto": b_txt,
+                        "bytes": len(b_txt.encode("utf-8")),
+                    })
                     filas_stats.append({
                         "Repositorio": f"Bóveda Moodle ({nom_bov})",
                         "Categoría": "Literatura Destilada",
@@ -764,21 +943,47 @@ def renderizar_extractor_github(
             barra.progress(1.0, text="Compilación completada.")
 
             texto_unificado = encabezado + "\n".join(c for _, c in bloques_por_repo)
+            bytes_unificado = texto_unificado.encode("utf-8")
+            kb_total = len(bytes_unificado) / 1024.0
+
+            partes_auto_sugeridas = max(2, min(12, math.ceil(kb_total / 360.0))) if kb_total > 360.0 else 2
+            n_partes_init = parts_desde_url if parts_desde_url > 1 else partes_auto_sugeridas
+
+            partes_eq = construir_partes_equitativas(
+                unidades_totales=unidades_totales,
+                meta_packs=meta_packs,
+                encabezado_global=encabezado,
+                fecha_hoy=fecha_hoy,
+                num_partes=n_partes_init,
+            )
+
             zip_por_repo = _crear_zip_por_repo(bloques_por_repo, encabezado, fecha_hoy)
-            zip_tomos, num_tomos = _crear_zip_en_tomos(bloques_por_repo, encabezado, fecha_hoy, max_kb_tomo=350)
+            zip_tomos = _crear_zip_de_partes(partes_eq, nombre_final, fecha_hoy)
 
             st.session_state["ext_res"] = {
                 "nombre_txt": nombre_final,
-                "bytes_txt": texto_unificado.encode("utf-8"),
+                "bytes_txt": bytes_unificado,
                 "zip_por_repo": zip_por_repo,
                 "zip_tomos": zip_tomos,
-                "num_tomos": num_tomos,
+                "num_tomos": len(partes_eq),
+                "partes_eq": partes_eq,
+                "unidades_totales": unidades_totales,
+                "meta_packs": meta_packs,
+                "encabezado": encabezado,
                 "stats": filas_stats,
                 "fecha": fecha_hoy,
+                "repos_objetivo": repos_objetivo,
+                "repo_url_key": "ALL" if len(repos_objetivo) > 1 else repos_objetivo[0],
             }
+            st.session_state["ext_n_partes_ui"] = n_partes_init
+
             if ejecutar_auto:
                 st.session_state["ext_auto_compiled_key"] = firma_auto
-                st.session_state["ext_disparar_js_ahora"] = True
+                st.session_state["ext_disparar_js_meta"] = {
+                    "parts": parts_desde_url,
+                    "part": part_desde_url,
+                    "es_zip": part_es_zip,
+                }
 
     if "ext_res" in st.session_state:
         res_c = st.session_state["ext_res"]
@@ -786,18 +991,118 @@ def renderizar_extractor_github(
         kb_tot = len(res_c["bytes_txt"]) / 1024.0
         tok_tot = int(df_st["Tokens Est."].sum()) if not df_st.empty else 0
 
-        if st.session_state.pop("ext_disparar_js_ahora", False):
-            _disparar_descarga_automatica_js(res_c["bytes_txt"], res_c["nombre_txt"])
-            st.info(
-                f"⚡ **Descarga automática iniciada para `{res_c['nombre_txt']}` ({kb_tot:,.1f} KB).** "
-                "Si tu navegador bloqueó la ventana emergente, pulsa el botón **1. DESCARGAR TODO EN 1 .TXT** aquí abajo."
-            )
+        # Disparo automático por JS respetando parts y part de la URL
+        meta_js = st.session_state.pop("ext_disparar_js_meta", None)
+        if meta_js:
+            p_tot_js = meta_js["parts"]
+            p_num_js = meta_js["part"]
+            if p_tot_js > 1:
+                partes_js = res_c["partes_eq"]
+                if len(partes_js) != p_tot_js:
+                    partes_js = construir_partes_equitativas(
+                        res_c["unidades_totales"],
+                        res_c["meta_packs"],
+                        res_c["encabezado"],
+                        res_c["fecha"],
+                        p_tot_js,
+                    )
+                if meta_js["es_zip"]:
+                    nom_z = f"{re.sub(r'\\.txt$', '', res_c['nombre_txt'], flags=re.IGNORECASE)}_{p_tot_js}_PARTES.zip"
+                    bytes_z = _crear_zip_de_partes(partes_js, res_c["nombre_txt"], res_c["fecha"])
+                    _disparar_descarga_automatica_js(bytes_z, nom_z, mime_type="application/zip")
+                    st.info(
+                        f"Descarga automática iniciada: **`{nom_z}`** ({p_tot_js} partes equitativas). "
+                        "Si el navegador la bloqueó, usa el botón de descarga inferior."
+                    )
+                else:
+                    obj_p = partes_js[p_num_js - 1]
+                    nom_p = _nombre_archivo_parte(res_c["nombre_txt"], p_num_js, p_tot_js)
+                    _disparar_descarga_automatica_js(obj_p["bytes"], nom_p, mime_type="text/plain;charset=utf-8")
+                    st.info(
+                        f"Descarga automática iniciada: **`{nom_p}`** "
+                        f"(Parte {p_num_js}/{p_tot_js} — {obj_p['kb']:,.1f} KB, {obj_p['n_archivos']} archivos). "
+                        "Si el navegador la bloqueó, pulsa el botón de esta parte más abajo."
+                    )
+            else:
+                _disparar_descarga_automatica_js(res_c["bytes_txt"], res_c["nombre_txt"])
+                st.info(
+                    f"Descarga automática iniciada para **`{res_c['nombre_txt']}` ({kb_tot:,.1f} KB).** "
+                    "Si tu navegador bloqueó la ventana emergente, pulsa el botón **1. DESCARGAR TODO EN 1 .TXT** aquí abajo."
+                )
 
         st.success(
             f"Compilación lista: **{res_c['nombre_txt']}** — {kb_tot:,.1f} KB totales (~{tok_tot:,} tokens estimados)."
         )
         st.dataframe(df_st, use_container_width=True, hide_index=True)
 
+        # ----------------------------------------------------------------------
+        # REPARTO EQUITATIVO INTERACTIVO (2, 3, 4... PARTES SIN CORTAR ARCHIVOS)
+        # ----------------------------------------------------------------------
+        st.markdown("#### Descarga en Partes Equitativas por Peso (ideal para chats de IA sin recortes)")
+        c_eq1, c_eq2 = st.columns([1.1, 2.9])
+        with c_eq1:
+            n_partes_sel = st.number_input(
+                "Cantidad de partes equitativas:",
+                min_value=2,
+                max_value=12,
+                value=int(st.session_state.get("ext_n_partes_ui", max(2, math.ceil(kb_tot / 360.0)))),
+                step=1,
+                key="ext_num_partes_input",
+            )
+        partes_act = res_c["partes_eq"]
+        if len(partes_act) != int(n_partes_sel):
+            partes_act = construir_partes_equitativas(
+                res_c["unidades_totales"],
+                res_c["meta_packs"],
+                res_c["encabezado"],
+                res_c["fecha"],
+                int(n_partes_sel),
+            )
+            res_c["partes_eq"] = partes_act
+            res_c["num_tomos"] = len(partes_act)
+            res_c["zip_tomos"] = _crear_zip_de_partes(partes_act, res_c["nombre_txt"], res_c["fecha"])
+
+        with c_eq2:
+            recomendado = max(1, math.ceil(kb_tot / 360.0))
+            st.caption(
+                f"Sugerencia automática (~360 KB/parte para evitar recortes en chat): **{recomendado} parte(s)**. "
+                "Cada `.TXT` mantiene los archivos `.py` enteros e incluye el inventario global."
+            )
+
+        cols_p = st.columns(min(4, len(partes_act)))
+        for idx_p, p_obj in enumerate(partes_act):
+            nom_p = _nombre_archivo_parte(res_c["nombre_txt"], p_obj["parte"], p_obj["total"])
+            with cols_p[idx_p % len(cols_p)]:
+                st.download_button(
+                    label=f"Parte {p_obj['parte']}/{p_obj['total']} ({p_obj['kb']:,.0f} KB · {p_obj['n_archivos']} arch.)",
+                    data=p_obj["bytes"],
+                    file_name=nom_p,
+                    mime="text/plain",
+                    use_container_width=True,
+                    key=f"ext_dl_eq_{p_obj['parte']}_{p_obj['total']}",
+                )
+
+        with st.expander("Ver qué archivos quedaron en cada parte + links listos para tu README.md", expanded=False):
+            df_partes = pd.DataFrame([
+                {
+                    "Parte": f"{p['parte']} / {p['total']}",
+                    "Peso (KB)": p["kb"],
+                    "Archivos": p["n_archivos"],
+                    "Contenido incluido": ", ".join(os.path.basename(a) for a in p["archivos"]),
+                }
+                for p in partes_act
+            ])
+            st.dataframe(df_partes, use_container_width=True, hide_index=True)
+
+            repo_rk = res_c["repo_url_key"]
+            links_md = " · ".join(
+                f"[{p['parte']}/{p['total']}]({HUB_PUBLIC_URL}?repo={repo_rk}&parts={p['total']}&part={p['parte']}&auto=1)"
+                for p in partes_act
+            )
+            st.caption("Copia y pega esto en la columna **Accesos Directos** de tu `README.md`:")
+            st.code(f"TXT ({links_md})", language="markdown")
+
+        st.divider()
         d1, d2, d3 = st.columns(3)
         with d1:
             st.download_button(
@@ -811,7 +1116,7 @@ def renderizar_extractor_github(
             )
         with d2:
             st.download_button(
-                label=f"2. DESCARGAR .ZIP (1 .TXT por Repo)",
+                label="2. DESCARGAR .ZIP (1 .TXT por Repo)",
                 data=res_c["zip_por_repo"],
                 file_name=f"REPOS_SEPARADOS_{res_c['fecha']}.zip",
                 mime="application/zip",
@@ -820,9 +1125,9 @@ def renderizar_extractor_github(
             )
         with d3:
             st.download_button(
-                label=f"3. DESCARGAR EN {res_c['num_tomos']} TOMOS (.ZIP)",
+                label=f"3. DESCARGAR {len(partes_act)} PARTES EN 1 .ZIP",
                 data=res_c["zip_tomos"],
-                file_name=f"CONTEXTO_EN_{res_c['num_tomos']}_TOMOS_{res_c['fecha']}.zip",
+                file_name=f"CONTEXTO_EN_{len(partes_act)}_PARTES_{res_c['fecha']}.zip",
                 mime="application/zip",
                 use_container_width=True,
                 key="ext_dl_zip_tomos",
