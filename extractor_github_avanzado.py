@@ -38,7 +38,21 @@ EXTENSIONES_TEXTO = (
     ".csv", ".ipynb", ".ini", ".cfg"
 )
 
-EXTENSIONES_DATOS_PESADOS = (".csv", ".json", ".txt")
+EXTENSIONES_DATOS_PESADOS = (".csv", ".json", ".txt", ".html")
+
+EXTENSIONES_MEDIA_BINARIAS = (
+    ".webp", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".svg",
+    ".mp4", ".mov", ".avi", ".mp3", ".wav",
+    ".pdf", ".xlsx", ".xls", ".docx", ".doc", ".pptx", ".zip", ".rar",
+)
+
+PERFILES_KB_PARTE = {
+    "360 KB — Universal (ChatGPT / Claude / Gemini)": 360,
+    "900 KB — Gemini Pro / Neon Alto (1M)": 900,
+    "1.250 KB — Ventana 1M (1 parte por chat)": 1250,
+}
+
+MAX_PARTES_EQUITATIVAS = 30
 
 NOMBRES_CONFIG_ESPECIALES = {
     ".gitignore", "dockerfile", "procfile", "makefile",
@@ -276,6 +290,91 @@ def _limpiar_notebook_ipynb(texto_json):
         return texto_json
 
 
+_RE_DATA_URI_B64 = re.compile(
+    r"(data:(?:image|font|audio|video|application)/[a-zA-Z0-9.+_-]+;base64,)([A-Za-z0-9+/=\r\n]{200,})",
+    re.IGNORECASE,
+)
+
+_RE_HTML_CONST_PESADA = re.compile(
+    r"""((?:const|let|var)\s+[A-Za-z0-9_]+\s*=\s*)("(?:[^"\\]|\\.){30000,}"|'(?:[^'\\]|\\.){30000,}')""",
+    re.DOTALL,
+)
+
+
+def _limpiar_base64_y_ruido_ia(texto: str, ruta_low: str):
+    """
+    Elimina bloques Base64 embebidos (ej. certificados PNG/JPG dentro de HTML)
+    y snapshots HTML gigantes dentro de variables JS en archivos .html para evitar
+    que quemen ventana de contexto y recorten los scripts .py en chats de IA.
+    """
+    bytes_ahorrados = 0
+
+    def _reemp_b64(m):
+        nonlocal bytes_ahorrados
+        cab = m.group(1)
+        carga = m.group(2)
+        kb = len(carga) / 1024.0
+        bytes_ahorrados += len(carga)
+        return f"{cab}[BASE64_OMITIDO_~{kb:.1f}_KB]"
+
+    limpio = _RE_DATA_URI_B64.sub(_reemp_b64, texto)
+
+    if ruta_low.endswith(".html"):
+        def _reemp_const_html(m):
+            nonlocal bytes_ahorrados
+            pref = m.group(1)
+            val = m.group(2)
+            kb = len(val) / 1024.0
+            bytes_ahorrados += len(val)
+            return f'{pref}"[SNAPSHOT_HTML_EMBEBIDO_OMITIDO_~{kb:.1f}_KB]"'
+
+        limpio = _RE_HTML_CONST_PESADA.sub(_reemp_const_html, limpio)
+
+    return limpio, bytes_ahorrados
+
+
+def _construir_inventario_compacto(archivos_zip: list, entrypoint: str, agrupar_multimedia: bool = True) -> list:
+    """
+    Genera el inventario de archivos. Si una subcarpeta tiene más de 15 archivos
+    multimedia/binarios (ej. fotos/*.webp), los agrupa en 1 sola línea resumen
+    para no repetir cientos de líneas idénticas en cada parte .TXT.
+    """
+    lineas = [f"#### INVENTARIO DE ARCHIVOS ({len(archivos_zip)} archivos | Entrypoint: {entrypoint}):"]
+    if not agrupar_multimedia:
+        for ruta_rel, zinfo in archivos_zip:
+            lineas.append(f"  - {ruta_rel} ({zinfo.file_size:,} bytes)")
+        lineas.append("")
+        return lineas
+
+    por_carpeta_bin = {}
+    for ruta_rel, zinfo in archivos_zip:
+        carp = os.path.dirname(ruta_rel)
+        ext_f = os.path.splitext(ruta_rel)[1].lower()
+        if carp and ext_f in EXTENSIONES_MEDIA_BINARIAS:
+            por_carpeta_bin.setdefault(carp, []).append((ruta_rel, zinfo, ext_f))
+
+    carpetas_agrupadas = {c for c, lst in por_carpeta_bin.items() if len(lst) > 15}
+    carpetas_emitidas = set()
+
+    for ruta_rel, zinfo in archivos_zip:
+        carp = os.path.dirname(ruta_rel)
+        ext_f = os.path.splitext(ruta_rel)[1].lower()
+        if carp in carpetas_agrupadas and ext_f in EXTENSIONES_MEDIA_BINARIAS:
+            if carp not in carpetas_emitidas:
+                lst = por_carpeta_bin[carp]
+                total_mb = sum(zi.file_size for _, zi, _ in lst) / (1024.0 * 1024.0)
+                exts_str = ", ".join(sorted({e for _, _, e in lst}))
+                lineas.append(
+                    f"  - {carp}/ [{len(lst)} archivos multimedia/binarios agrupados ({exts_str}) | {total_mb:,.1f} MB]"
+                )
+                carpetas_emitidas.add(carp)
+            continue
+        lineas.append(f"  - {ruta_rel} ({zinfo.file_size:,} bytes)")
+
+    lineas.append("")
+    return lineas
+
+
 def _extraer_firmas_ast_python(codigo_py):
     """Extrae imports, clases, funciones y sus docstrings de un archivo .py para el Modo Mapa."""
     try:
@@ -342,6 +441,7 @@ def extraer_repo_segun_modo(
     token="",
     incluir_literatura=True,
     fn_formatear_cuadrilla=None,
+    limpiar_ruido_ia=True,
 ):
     nombre_repo = repo_info["name"]
     rama = repo_info.get("default_branch", "main")
@@ -390,10 +490,11 @@ def extraer_repo_segun_modo(
             rutas_todas = [r for r, _ in archivos_zip]
             entrypoint = _detectar_entrypoint(rutas_todas)
 
-            inventario_lines.append(f"#### INVENTARIO DE ARCHIVOS ({len(archivos_zip)} archivos | Entrypoint: {entrypoint}):")
-            for ruta_rel, zinfo in archivos_zip:
-                inventario_lines.append(f"  - {ruta_rel} ({zinfo.file_size:,} bytes)")
-            inventario_lines.append("")
+            inventario_lines.extend(
+                _construir_inventario_compacto(
+                    archivos_zip, entrypoint, agrupar_multimedia=limpiar_ruido_ia
+                )
+            )
 
             for ruta_rel, zinfo in archivos_zip:
                 if not _es_archivo_extraible(ruta_rel):
@@ -425,6 +526,9 @@ def extraer_repo_segun_modo(
                 if ruta_low.endswith(".ipynb"):
                     texto = _limpiar_notebook_ipynb(texto)
 
+                if limpiar_ruido_ia:
+                    texto, _ = _limpiar_base64_y_ruido_ia(texto, ruta_low)
+
                 bloque_txt = None
 
                 if modo_profundidad == "Mapa Arquitectónico (11+ repos sin cortes: README + config + firmas AST)":
@@ -444,18 +548,20 @@ def extraer_repo_segun_modo(
                         continue
 
                 elif modo_profundidad == "Código Limpio (Código completo, recorta .csv/.json/.txt pesados)":
+                    limite_bytes = 40000 if ruta_low.endswith(".html") else 15000
                     if (
                         ruta_low.endswith(EXTENSIONES_DATOS_PESADOS)
                         and base_low not in ("requirements.txt", "packages.txt")
-                        and zinfo.file_size > 15000
+                        and len(texto.encode("utf-8")) > limite_bytes
                     ):
                         lineas = texto.splitlines()
-                        muestra = "\n".join(lineas[:40])
+                        n_muestra = 60 if ruta_low.endswith(".html") else 40
+                        muestra = "\n".join(lineas[:n_muestra])
                         bloque_txt = (
-                            f"#### ARCHIVO (MUESTRA 40/{len(lineas)} líneas): {nombre_repo}/{ruta_rel} ({zinfo.file_size:,} bytes)\n"
+                            f"#### ARCHIVO (MUESTRA {min(n_muestra, len(lineas))}/{len(lineas)} líneas): {nombre_repo}/{ruta_rel} ({zinfo.file_size:,} bytes originales)\n"
                             + "-" * 70 + "\n"
                             + muestra
-                            + f"\n\n[... {len(lineas) - 40} líneas adicionales omitidas en Modo Código Limpio ...]\n\n"
+                            + f"\n\n[... {max(0, len(lineas) - n_muestra)} líneas adicionales omitidas en Modo Código Limpio ...]\n\n"
                         )
 
                 if bloque_txt is None:
@@ -558,7 +664,7 @@ def construir_partes_equitativas(
     (algoritmo greedy bin-packing), evitando cortar archivos .py por la mitad siempre que sea posible.
     Retorna lista de dicts: [{"parte", "total", "kb", "n_archivos", "archivos", "bytes", "texto"}]
     """
-    num_partes = max(1, min(int(num_partes), 12))
+    num_partes = max(1, min(int(num_partes), MAX_PARTES_EQUITATIVAS))
     trabajo = list(unidades_totales)
 
     # Si hay menos archivos que partes pedidas, subdividir el archivo más pesado para no dejar partes vacías
@@ -736,7 +842,7 @@ def renderizar_extractor_github(
     modo_param_raw = str(st.query_params.get("modo", "")).strip().lower()
 
     try:
-        parts_desde_url = max(1, min(int(parts_param_raw), 12)) if parts_param_raw else 1
+        parts_desde_url = max(1, min(int(parts_param_raw), MAX_PARTES_EQUITATIVAS)) if parts_param_raw else 1
     except ValueError:
         parts_desde_url = 1
 
@@ -818,6 +924,22 @@ def renderizar_extractor_github(
                 default=def_sel,
                 key="ext_multi_sel",
             )
+
+    c_opt1, c_opt2 = st.columns([1.8, 2.2])
+    with c_opt1:
+        limpiar_ruido_ia = st.checkbox(
+            "Limpiar Base64, snapshots HTML masivos e inventarios de fotos (ahorra tokens y evita recortes)",
+            value=True,
+            key="ext_limpiar_b64",
+        )
+    with c_opt2:
+        perfil_kb_sel = st.selectbox(
+            "Peso objetivo por parte (auto-calcula cuántas partes generar al compilar):",
+            options=list(PERFILES_KB_PARTE.keys()),
+            index=0,
+            key="ext_kb_perfil_top",
+        )
+    kb_objetivo_actual = PERFILES_KB_PARTE.get(perfil_kb_sel, 360)
 
     incluir_boveda_moodle = False
     if callable(fn_cargar_boveda):
@@ -913,6 +1035,7 @@ def renderizar_extractor_github(
                     token=token_gh,
                     incluir_literatura=incluir_lit_en_txt,
                     fn_formatear_cuadrilla=fn_formatear_cuadrilla,
+                    limpiar_ruido_ia=limpiar_ruido_ia,
                 )
                 bloques_por_repo.append((r_nom, txt_r))
                 filas_stats.append(stat_r)
@@ -946,7 +1069,11 @@ def renderizar_extractor_github(
             bytes_unificado = texto_unificado.encode("utf-8")
             kb_total = len(bytes_unificado) / 1024.0
 
-            partes_auto_sugeridas = max(2, min(12, math.ceil(kb_total / 360.0))) if kb_total > 360.0 else 2
+            partes_auto_sugeridas = (
+                max(2, min(MAX_PARTES_EQUITATIVAS, math.ceil(kb_total / float(kb_objetivo_actual))))
+                if kb_total > kb_objetivo_actual
+                else 2
+            )
             n_partes_init = parts_desde_url if parts_desde_url > 1 else partes_auto_sugeridas
 
             partes_eq = construir_partes_equitativas(
@@ -974,8 +1101,11 @@ def renderizar_extractor_github(
                 "fecha": fecha_hoy,
                 "repos_objetivo": repos_objetivo,
                 "repo_url_key": "ALL" if len(repos_objetivo) > 1 else repos_objetivo[0],
+                "kb_objetivo": kb_objetivo_actual,
             }
             st.session_state["ext_n_partes_ui"] = n_partes_init
+            st.session_state["ext_num_partes_input"] = n_partes_init
+            st.session_state["ext_last_kb_obj"] = kb_objetivo_actual
 
             if ejecutar_auto:
                 st.session_state["ext_auto_compiled_key"] = firma_auto
@@ -1007,7 +1137,8 @@ def renderizar_extractor_github(
                         p_tot_js,
                     )
                 if meta_js["es_zip"]:
-                    nom_z = f"{re.sub(r'\\.txt$', '', res_c['nombre_txt'], flags=re.IGNORECASE)}_{p_tot_js}_PARTES.zip"
+                    raiz_z = re.sub(r"\.txt$", "", res_c["nombre_txt"], flags=re.IGNORECASE)
+                    nom_z = f"{raiz_z}_{p_tot_js}_PARTES.zip"
                     bytes_z = _crear_zip_de_partes(partes_js, res_c["nombre_txt"], res_c["fecha"])
                     _disparar_descarga_automatica_js(bytes_z, nom_z, mime_type="application/zip")
                     st.info(
@@ -1039,13 +1170,23 @@ def renderizar_extractor_github(
         # REPARTO EQUITATIVO INTERACTIVO (2, 3, 4... PARTES SIN CORTAR ARCHIVOS)
         # ----------------------------------------------------------------------
         st.markdown("#### Descarga en Partes Equitativas por Peso (ideal para chats de IA sin recortes)")
+        recomendado = max(1, math.ceil(kb_tot / float(kb_objetivo_actual)))
+        recomendado_widget = max(2, min(MAX_PARTES_EQUITATIVAS, recomendado))
+
+        # Si el usuario cambió el perfil de KB objetivo arriba, sincronizar altiro la cajita de partes
+        if st.session_state.get("ext_last_kb_obj") != kb_objetivo_actual:
+            st.session_state["ext_num_partes_input"] = recomendado_widget
+            st.session_state["ext_n_partes_ui"] = recomendado_widget
+            st.session_state["ext_last_kb_obj"] = kb_objetivo_actual
+        elif "ext_num_partes_input" not in st.session_state:
+            st.session_state["ext_num_partes_input"] = recomendado_widget
+
         c_eq1, c_eq2 = st.columns([1.1, 2.9])
         with c_eq1:
             n_partes_sel = st.number_input(
                 "Cantidad de partes equitativas:",
                 min_value=2,
-                max_value=12,
-                value=int(st.session_state.get("ext_n_partes_ui", max(2, math.ceil(kb_tot / 360.0)))),
+                max_value=MAX_PARTES_EQUITATIVAS,
                 step=1,
                 key="ext_num_partes_input",
             )
@@ -1063,11 +1204,16 @@ def renderizar_extractor_github(
             res_c["zip_tomos"] = _crear_zip_de_partes(partes_act, res_c["nombre_txt"], res_c["fecha"])
 
         with c_eq2:
-            recomendado = max(1, math.ceil(kb_tot / 360.0))
-            st.caption(
-                f"Sugerencia automática (~360 KB/parte para evitar recortes en chat): **{recomendado} parte(s)**. "
-                "Cada `.TXT` mantiene los archivos `.py` enteros e incluye el inventario global."
-            )
+            if recomendado == 1:
+                st.caption(
+                    f"Con el tope elegido (~{kb_objetivo_actual} KB/parte), **cabe completo en 1 solo `.TXT`** "
+                    f"({kb_tot:,.1f} KB). Usa el botón 1 abajo o divídelo aquí en 2+ partes si prefieres."
+                )
+            else:
+                st.caption(
+                    f"Sugerencia auto-cargada (~{kb_objetivo_actual} KB/parte para evitar recortes en chat): "
+                    f"**{recomendado} parte(s)**. Cada `.TXT` mantiene los archivos `.py` enteros e incluye el inventario global."
+                )
 
         cols_p = st.columns(min(4, len(partes_act)))
         for idx_p, p_obj in enumerate(partes_act):
