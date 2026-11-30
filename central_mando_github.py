@@ -455,14 +455,12 @@ def quitar_bloque_marcado_de_archivo(
     return True
 
 
-def inyectar_badge_streamlit_en_readme(usuario, repo, app_url, token):
-    url_limpia = app_url.strip()
+def _alinear_urls_readme_sin_pisar_otros_repos(readme_txt, usuario, repo, url_limpia):
+    """
+    Alinea badges y links *.streamlit.app dentro de un README sin pisar jamás
+    enlaces de otros repositorios listados en tablas multi-repositorio (ej. el README del Super Hub).
+    """
     badge_md = f"[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)]({url_limpia})"
-    try:
-        readme_txt, sha = leer_archivo_repo(usuario, repo, "README.md", token=token)
-    except Exception:
-        readme_txt, sha = f"# {repo}\n\n", ""
-
     patron_badge = r"\[!\[Open in Streamlit\]\(https://static\.streamlit\.io/badges/[^)]+\)\]\([^)]+\)"
     if re.search(patron_badge, readme_txt):
         nuevo_txt = re.sub(patron_badge, badge_md, readme_txt, count=1)
@@ -473,14 +471,58 @@ def inyectar_badge_streamlit_en_readme(usuario, repo, app_url, token):
         else:
             nuevo_txt = badge_md + "\n\n" + readme_txt
 
-    # Reemplazar también cualquier URL antigua *.streamlit.app del propio repositorio en el cuerpo del README
-    def _reemp_url_propia(m):
-        u = m.group(0)
-        if "app-context-extractor" in u and repo != "github-context-extractor":
-            return u
-        return url_limpia
+    urls_otros_repos = {
+        u.strip().rstrip("/").lower()
+        for k, u in URLS_STREAMLIT_OFICIALES_2026.items()
+        if k.lower() != repo.lower() and k.lower() != usuario.lower() and u
+    }
+    pares_otros = sorted(
+        [
+            (k, v.strip())
+            for k, v in URLS_STREAMLIT_OFICIALES_2026.items()
+            if k.lower() != usuario.lower() and v and v.startswith("http")
+        ],
+        key=lambda x: len(x[0]),
+        reverse=True,
+    )
 
-    nuevo_txt = re.sub(r"https://[a-zA-Z0-9-]+\.streamlit\.app/?", _reemp_url_propia, nuevo_txt)
+    lineas_out = []
+    for lin in nuevo_txt.splitlines():
+        lin_low = lin.lower()
+        repo_en_linea = None
+        for rk, u_dest in pares_otros:
+            rk_low = rk.lower()
+            if f"/{rk_low}" in lin_low or f"`{rk_low}`" in lin_low or f"[{rk_low}]" in lin_low:
+                repo_en_linea = (rk, u_dest)
+                break
+
+        if repo_en_linea is not None:
+            _, u_dest = repo_en_linea
+            if re.search(r"https://[a-zA-Z0-9-]+\.streamlit\.app/?", lin):
+                lin = re.sub(r"https://[a-zA-Z0-9-]+\.streamlit\.app/?", u_dest, lin)
+            lineas_out.append(lin)
+            continue
+
+        def _reemp_url_segura(m):
+            u = m.group(0)
+            u_norm = u.strip().rstrip("/").lower()
+            if u_norm in urls_otros_repos:
+                return u
+            return url_limpia
+
+        lineas_out.append(re.sub(r"https://[a-zA-Z0-9-]+\.streamlit\.app/?", _reemp_url_segura, lin))
+
+    return "\n".join(lineas_out) + ("\n" if readme_txt.endswith("\n") else "")
+
+
+def inyectar_badge_streamlit_en_readme(usuario, repo, app_url, token):
+    url_limpia = app_url.strip()
+    try:
+        readme_txt, sha = leer_archivo_repo(usuario, repo, "README.md", token=token)
+    except Exception:
+        readme_txt, sha = f"# {repo}\n\n", ""
+
+    nuevo_txt = _alinear_urls_readme_sin_pisar_otros_repos(readme_txt, usuario, repo, url_limpia)
 
     escribir_archivo_repo(
         usuario,
