@@ -1499,7 +1499,7 @@ def renderizar_central_de_mando(
             )
             incluir_cred_cifrada = st.checkbox(
                 "Enviar también la Credencial de Google Drive cifrada (zlib+XOR anti-escáner) para activar el visor PDF sin configurar Secrets manualmente en cada app",
-                value=True,
+                value=False,
                 key="cm_puente_cred",
             )
             json_gcp_up = st.file_uploader(
