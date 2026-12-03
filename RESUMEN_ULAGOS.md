@@ -1,6 +1,13 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-02 09:21 Chile | **Cursos:** 6 | **Al día:** 119 | **Nuevos:** 0
+**Última sincronización:** 2026-12-03 09:58 Chile | **Cursos:** 6 | **Al día:** 119 | **Nuevos:** 3
+
+## Últimas novedades (3)
+| RA | Ramo | Archivo | Módulo | Detalle |
+| :--- | :--- | :--- | :--- | :--- |
+| **General** | `PROYECTOS-2026` | [Tetrapak.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Tetrapak.docx) | Trabajos con comentarios | 1,7 MB |
+| **General** | `PROYECTOS-2026` | [Reutilización de Plumas_REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Reutilizaci%C3%B3n%20de%20Plumas_REV.docx) | Trabajos con comentarios | 3,1 MB |
+| **General** | `PROYECTOS-2026` | [Reciclaje de residuos eléctricos REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Reciclaje%20de%20residuos%20el%C3%A9ctricos%20REV.docx) | Trabajos con comentarios | 6,1 MB |
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
@@ -105,7 +112,7 @@
 | **RA3** | [Política de Dividendos.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Pol%C3%ADtica%20de%20Dividendos.pdf) | Tema 3 | 529 KB · 31p |
 
 ### PROYECTOS-2026
-[2026-2SEM] Evaluación Integrada de Proyectos — **General:** 11 · **RA1:** 20 · **RA2:** 5 · [Abrir App](https://proyectos-2026-boqbuffwgsafjmtq7nezgh.streamlit.app/)
+[2026-2SEM] Evaluación Integrada de Proyectos — **General:** 14 · **RA1:** 20 · **RA2:** 5 · [Abrir App](https://proyectos-2026-boqbuffwgsafjmtq7nezgh.streamlit.app/)
 
 | RA | Archivo | Módulo | Info |
 | :--- | :--- | :--- | :--- |
@@ -119,6 +126,9 @@
 | **General** | [Pauta para el proyecto.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Pauta%20para%20el%20proyecto.pdf) | LITERATURA | 195 KB · 1p |
 | **General** | [Proyecto Aceite.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Proyecto%20Aceite.docx) | Trabajos con comentarios | 5,2 MB |
 | **General** | [Proyecto textil - REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Proyecto%20textil%20-%20REV.docx) | Trabajos con comentarios | 2,7 MB |
+| **General** | [Reciclaje de residuos eléctricos REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Reciclaje%20de%20residuos%20el%C3%A9ctricos%20REV.docx) | Trabajos con comentarios | 6,1 MB |
+| **General** | [Reutilización de Plumas_REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Reutilizaci%C3%B3n%20de%20Plumas_REV.docx) | Trabajos con comentarios | 3,1 MB |
+| **General** | [Tetrapak.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Tetrapak.docx) | Trabajos con comentarios | 1,7 MB |
 | **General** | [Vargas,Muñoz,Jofre, REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Vargas%2CMu%C3%B1oz%2CJofre%2C%20REV.docx) | Trabajos con comentarios | 1,6 MB |
 | **RA1** | [Cepal, Ortegon , et al, 2005.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Cepal%2C%20Ortegon%20%2C%20et%20al%2C%202005.pdf) | LITERATURA | 1,5 MB · 247p |
 | **RA1** | [Clase 1 E Social.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Clase%201%20E%20Social.pdf) | EVALUACIÓN SOCIAL DE PROYECTOS | 380 KB · 15p |
