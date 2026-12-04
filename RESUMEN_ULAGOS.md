@@ -1,30 +1,42 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-03 09:58 Chile | **Cursos:** 6 | **Al día:** 119 | **Nuevos:** 3
+**Última sincronización:** 2026-12-04 05:26 Chile | **Cursos:** 6 | **Al día:** 113 | **Nuevos:** 12
 
-## Últimas novedades (3)
+## Últimas novedades (15)
 | RA | Ramo | Archivo | Módulo | Detalle |
 | :--- | :--- | :--- | :--- | :--- |
-| **General** | `PROYECTOS-2026` | [Tetrapak.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Tetrapak.docx) | Trabajos con comentarios | 1,7 MB |
-| **General** | `PROYECTOS-2026` | [Reutilización de Plumas_REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Reutilizaci%C3%B3n%20de%20Plumas_REV.docx) | Trabajos con comentarios | 3,1 MB |
-| **General** | `PROYECTOS-2026` | [Reciclaje de residuos eléctricos REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Reciclaje%20de%20residuos%20el%C3%A9ctricos%20REV.docx) | Trabajos con comentarios | 6,1 MB |
+| **RA3** | `GESTION-TRIBUTARIA-2026` | [1 Rentas Primera Segunda Categoria e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/1%20Rentas%20Primera%20Segunda%20Categoria%20e.pdf) | Tema 2 | 528 KB · 29p |
+| **RA3** | `GESTION-TRIBUTARIA-2026` | [2 Gastos Necesarios Aceptados e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/2%20Gastos%20Necesarios%20Aceptados%20e.pdf) | Tema 2 | 550 KB · 29p |
+| **RA3** | `GESTION-TRIBUTARIA-2026` | [3 Regimenes Tributarios Chile e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/3%20Regimenes%20Tributarios%20Chile%20e.pdf) | Tema 2 | 550 KB · 29p |
+| **RA3** | `GESTION-TRIBUTARIA-2026` | [4 Gastos Necesarios y Rechazados.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/4%20Gastos%20Necesarios%20y%20Rechazados.pdf) | Tema 2 | 386 KB · 13p |
+| **RA3** | `GESTION-TRIBUTARIA-2026` | [5 Gestion Tributaria Toma Decisiones e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/5%20Gestion%20Tributaria%20Toma%20Decisiones%20e.pdf) | Tema 2 | 512 KB · 29p |
+| **RA3** | `GESTION-TRIBUTARIA-2026` | [apunte_18.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_18.pdf) | Actividad : Evaluación N°1 | 233 KB · 4p |
+| **General** | `GESTION-TRIBUTARIA-2026` | [apunte_19.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_19.pdf) | Actividad : Evaluación N°1 | 888 KB · 5p |
+| **RA3** | `GESTION-TRIBUTARIA-2026` | [apunte_20.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_20.pdf) | Actividad : Evaluación N°1 | 314 KB · 4p |
+| **RA2** | `GESTION-TRIBUTARIA-2026` | [apunte_21.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_21.pdf) | Actividad : Evaluación N°1 | 409 KB · 4p |
+| **RA3** | `GESTION-TRIBUTARIA-2026` | [apunte_22.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_22.pdf) | Actividad : Evaluación N°1 | 387 KB · 6p |
+| **General** | `GESTION-TRIBUTARIA-2026` | [apunte_23.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_23.pdf) | Actividad : Evaluación N°1 | 532 KB · 7p |
+| **General** | `GESTION-TRIBUTARIA-2026` | [apunte_24.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_24.pdf) | Actividad : Evaluación N°1 | 1,3 MB · 11p |
+| **RA1** | `GESTION-TRIBUTARIA-2026` | [apunte_25.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_25.pdf) | Actividad : Evaluación N°1 | 513 KB · 6p |
+| **RA3** | `FINANZAS-AVANZADAS-2026` | [Estructura de Capital - Materia.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Estructura%20de%20Capital%20-%20Materia.pdf) | Tema 3 | 871 KB · 55p |
+| **RA1** | `PROYECTOS-2026` | [Trabajo final.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Trabajo%20final.pdf) | LITERATURA | 192 KB · 2p |
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
-[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones — **General:** 3 · **RA1:** 5 · **RA2:** 9 · **RA3:** 3 · [Abrir App](https://gestion-tributaria-2026-avecwdhabftj7rjnx5knmb.streamlit.app/)
+[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones — **General:** 3 · **RA1:** 5 · **RA2:** 9 · **RA3:** 8 · [Abrir App](https://gestion-tributaria-2026-avecwdhabftj7rjnx5knmb.streamlit.app/)
 
 | RA | Archivo | Módulo | Info |
 | :--- | :--- | :--- | :--- |
-| **General** | [apunte_14.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_14.pdf) | Actividad : Evaluación N°1 | 888 KB · 5p |
-| **General** | [apunte_18.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_18.pdf) | Actividad : Evaluación N°1 | 532 KB · 7p |
-| **General** | [apunte_19.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_19.pdf) | Actividad : Evaluación N°1 | 1,3 MB · 11p |
-| **RA1** | [apunte_20.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_20.pdf) | Actividad : Evaluación N°1 | 513 KB · 6p |
+| **General** | [apunte_19.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_19.pdf) | Actividad : Evaluación N°1 | 888 KB · 5p |
+| **General** | [apunte_23.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_23.pdf) | Actividad : Evaluación N°1 | 532 KB · 7p |
+| **General** | [apunte_24.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_24.pdf) | Actividad : Evaluación N°1 | 1,3 MB · 11p |
+| **RA1** | [apunte_25.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_25.pdf) | Actividad : Evaluación N°1 | 513 KB · 6p |
 | **RA1** | [Caso GTTD Emision Facturas Falsas (Datos).pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Caso%20GTTD%20Emision%20Facturas%20Falsas%20%28Datos%29.pdf) | Actividad : Evaluación N°1 | 155 KB · 2p |
 | **RA1** | [Clase Facultades Fiscalizadoras GTD.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Clase%20Facultades%20Fiscalizadoras%20GTD.pdf) | Actividad : Evaluación N°1 | 254 KB · 19p |
 | **RA1** | [Clase Infracciones Sanciones Delitos GTD.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Clase%20Infracciones%20Sanciones%20Delitos%20GTD.pdf) | Actividad : Evaluación N°1 | 324 KB · 23p |
 | **RA1** | [Clase Notificaciones GTD.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Clase%20Notificaciones%20GTD.pdf) | Actividad : Evaluación N°1 | 235 KB · 14p |
 | **RA2** | [Apunte IVA 2026.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Apunte%20IVA%202026.pdf) | Actividad : Evaluación N°1 | 211 KB · 9p |
-| **RA2** | [apunte_16.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_16.pdf) | Actividad : Evaluación N°1 | 409 KB · 4p |
+| **RA2** | [apunte_21.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_21.pdf) | Actividad : Evaluación N°1 | 409 KB · 4p |
 | **RA2** | [Caso 02 Maestranza Bio Bio Ltda IVA y TD.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Caso%2002%20Maestranza%20Bio%20Bio%20Ltda%20IVA%20y%20TD.pdf) | Actividad : Evaluación N°1 | 514 KB · 7p |
 | **RA2** | [Clase 0 Check List Controles Evasión IVA.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Clase%200%20Check%20List%20Controles%20Evasi%C3%B3n%20IVA.pdf) | Actividad : Evaluación N°1 | 268 KB · 14p |
 | **RA2** | [Ejerc-01 Ejercicio IVA (Datos).xls](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Ejerc-01%20Ejercicio%20IVA%20%28Datos%29.xls) | Actividad : Evaluación N°1 | 205 KB |
@@ -32,9 +44,14 @@
 | **RA2** | [Ejerc-03 Ejercicio IVA (Datos).xlsx](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Ejerc-03%20Ejercicio%20IVA%20%28Datos%29.xlsx) | Actividad : Evaluación N°1 | 31 KB |
 | **RA2** | [Ejerc-04 Ejercicio IVA (Datos).xlsx](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Ejerc-04%20Ejercicio%20IVA%20%28Datos%29.xlsx) | Actividad : Evaluación N°1 | 31 KB |
 | **RA2** | [IVA y Toma de Deciones GTD e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/IVA%20y%20Toma%20de%20Deciones%20GTD%20e.pdf) | Actividad : Evaluación N°1 | 267 KB · 7p |
-| **RA3** | [apunte_13.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_13.pdf) | Actividad : Evaluación N°1 | 233 KB · 4p |
-| **RA3** | [apunte_15.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_15.pdf) | Actividad : Evaluación N°1 | 314 KB · 4p |
-| **RA3** | [apunte_17.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_17.pdf) | Actividad : Evaluación N°1 | 387 KB · 6p |
+| **RA3** | [1 Rentas Primera Segunda Categoria e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/1%20Rentas%20Primera%20Segunda%20Categoria%20e.pdf) | Tema 2 | 528 KB · 29p |
+| **RA3** | [2 Gastos Necesarios Aceptados e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/2%20Gastos%20Necesarios%20Aceptados%20e.pdf) | Tema 2 | 550 KB · 29p |
+| **RA3** | [3 Regimenes Tributarios Chile e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/3%20Regimenes%20Tributarios%20Chile%20e.pdf) | Tema 2 | 550 KB · 29p |
+| **RA3** | [4 Gastos Necesarios y Rechazados.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/4%20Gastos%20Necesarios%20y%20Rechazados.pdf) | Tema 2 | 386 KB · 13p |
+| **RA3** | [5 Gestion Tributaria Toma Decisiones e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/5%20Gestion%20Tributaria%20Toma%20Decisiones%20e.pdf) | Tema 2 | 512 KB · 29p |
+| **RA3** | [apunte_18.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_18.pdf) | Actividad : Evaluación N°1 | 233 KB · 4p |
+| **RA3** | [apunte_20.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_20.pdf) | Actividad : Evaluación N°1 | 314 KB · 4p |
+| **RA3** | [apunte_22.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_22.pdf) | Actividad : Evaluación N°1 | 387 KB · 6p |
 
 ### DESARROLLO-Y-GESTION-TERRITORIAL-2026
 [2026-2SEM] Desarrollo y Gestión Territorial — **General:** 1 · **RA1:** 20 · **RA2:** 17 · [Abrir App](https://desarrollo-y-gestion-territorial-2026-azi4k3liecm2g45r97lkff.streamlit.app/)
@@ -81,7 +98,7 @@
 | **RA2** | [Unidad 6 Ponderar indice de desarrollo.pdf](https://github.com/mauriciovargas1516-ux/DESARROLLO-Y-GESTION-TERRITORIAL-2026/blob/main/apuntes_moodle/Unidad%206%20Ponderar%20indice%20de%20desarrollo.pdf) | VI. Indicadores de Desarrollo | 530 KB · 4p |
 
 ### FINANZAS-AVANZADAS-2026
-[2026-2SEM] Finanzas Avanzadas — **General:** 5 · **RA1:** 10 · **RA2:** 5 · **RA3:** 5 · [Abrir App](https://finanzas-avanzadas-2026-nxvqzsfrrtgu9e92javcli.streamlit.app/)
+[2026-2SEM] Finanzas Avanzadas — **General:** 5 · **RA1:** 10 · **RA2:** 5 · **RA3:** 6 · [Abrir App](https://finanzas-avanzadas-2026-nxvqzsfrrtgu9e92javcli.streamlit.app/)
 
 | RA | Archivo | Módulo | Info |
 | :--- | :--- | :--- | :--- |
@@ -107,12 +124,13 @@
 | **RA2** | [RA 2 - Inversión en Activos Reales.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/RA%202%20-%20Inversi%C3%B3n%20en%20Activos%20Reales.pdf) | Tema 2 | 710 KB · 48p |
 | **RA3** | [Ejercicio estructura de capital - Empresa ProRunner.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Ejercicio%20estructura%20de%20capital%20-%20Empresa%20ProRunner.pdf) | Tema 3 | 33 KB · 1p |
 | **RA3** | [Ejercicios de valoración - RA 3.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Ejercicios%20de%20valoraci%C3%B3n%20-%20RA%203.pdf) | Tema 3 | 56 KB · 2p |
+| **RA3** | [Estructura de Capital - Materia.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Estructura%20de%20Capital%20-%20Materia.pdf) | Tema 3 | 871 KB · 55p |
 | **RA3** | [Formulario RA 3 - Finanzas - Estructura de Capital.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Formulario%20RA%203%20-%20Finanzas%20-%20Estructura%20de%20Capital.pdf) | Tema 3 | 79 KB · 1p |
 | **RA3** | [Guía de estudio - RA 3.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Gu%C3%ADa%20de%20estudio%20-%20RA%203.pdf) | Tema 3 | 75 KB · 2p |
 | **RA3** | [Política de Dividendos.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Pol%C3%ADtica%20de%20Dividendos.pdf) | Tema 3 | 529 KB · 31p |
 
 ### PROYECTOS-2026
-[2026-2SEM] Evaluación Integrada de Proyectos — **General:** 14 · **RA1:** 20 · **RA2:** 5 · [Abrir App](https://proyectos-2026-boqbuffwgsafjmtq7nezgh.streamlit.app/)
+[2026-2SEM] Evaluación Integrada de Proyectos — **General:** 13 · **RA1:** 21 · **RA2:** 5 · [Abrir App](https://proyectos-2026-boqbuffwgsafjmtq7nezgh.streamlit.app/)
 
 | RA | Archivo | Módulo | Info |
 | :--- | :--- | :--- | :--- |
@@ -122,7 +140,6 @@
 | **General** | [INFORME PROYECTO PAPEL CIRCULAR REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/INFORME%20PROYECTO%20PAPEL%20CIRCULAR%20REV.docx) | Trabajos con comentarios | 11,6 MB |
 | **General** | [Informe Valorización Cascara de Huevo Rev.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Informe%20Valorizaci%C3%B3n%20Cascara%20de%20Huevo%20Rev.docx) | Trabajos con comentarios | 394 KB |
 | **General** | [Notas.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Notas.pdf) | NOTAS | 246 KB · 1p |
-| **General** | [Pauta para el proyecto (1).pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Pauta%20para%20el%20proyecto%20%281%29.pdf) | LITERATURA | 195 KB · 1p |
 | **General** | [Pauta para el proyecto.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Pauta%20para%20el%20proyecto.pdf) | LITERATURA | 195 KB · 1p |
 | **General** | [Proyecto Aceite.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Proyecto%20Aceite.docx) | Trabajos con comentarios | 5,2 MB |
 | **General** | [Proyecto textil - REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Proyecto%20textil%20-%20REV.docx) | Trabajos con comentarios | 2,7 MB |
@@ -150,6 +167,7 @@
 | **RA1** | [RIS_Residuos-solidos-domic-y-asimil_2026.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/RIS_Residuos-solidos-domic-y-asimil_2026.pdf) | TRABAJO | 378 KB · 9p |
 | **RA1** | [Texto Fontaine_Evaluación_Social_de_Proyectos.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Texto%20Fontaine_Evaluaci%C3%B3n_Social_de_Proyectos.pdf) | LITERATURA | 5,2 MB · 649p |
 | **RA1** | [Trabajo 1.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Trabajo%201.pdf) | TRABAJO | 256 KB · 5p |
+| **RA1** | [Trabajo final.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Trabajo%20final.pdf) | LITERATURA | 192 KB · 2p |
 | **RA2** | [Clase EA 1.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Clase%20EA%201.pdf) | INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL | 339 KB · 11p |
 | **RA2** | [Clase EA 3.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Clase%20EA%203.pdf) | INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL | 583 KB · 25p |
 | **RA2** | [Clase EA 4.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Clase%20EA%204.pdf) | INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL | 401 KB · 8p |
