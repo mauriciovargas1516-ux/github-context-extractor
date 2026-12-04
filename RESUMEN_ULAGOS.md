@@ -1,25 +1,6 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-04 05:26 Chile | **Cursos:** 6 | **Al día:** 113 | **Nuevos:** 12
-
-## Últimas novedades (15)
-| RA | Ramo | Archivo | Módulo | Detalle |
-| :--- | :--- | :--- | :--- | :--- |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [1 Rentas Primera Segunda Categoria e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/1%20Rentas%20Primera%20Segunda%20Categoria%20e.pdf) | Tema 2 | 528 KB · 29p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [2 Gastos Necesarios Aceptados e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/2%20Gastos%20Necesarios%20Aceptados%20e.pdf) | Tema 2 | 550 KB · 29p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [3 Regimenes Tributarios Chile e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/3%20Regimenes%20Tributarios%20Chile%20e.pdf) | Tema 2 | 550 KB · 29p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [4 Gastos Necesarios y Rechazados.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/4%20Gastos%20Necesarios%20y%20Rechazados.pdf) | Tema 2 | 386 KB · 13p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [5 Gestion Tributaria Toma Decisiones e.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/5%20Gestion%20Tributaria%20Toma%20Decisiones%20e.pdf) | Tema 2 | 512 KB · 29p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [apunte_18.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_18.pdf) | Actividad : Evaluación N°1 | 233 KB · 4p |
-| **General** | `GESTION-TRIBUTARIA-2026` | [apunte_19.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_19.pdf) | Actividad : Evaluación N°1 | 888 KB · 5p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [apunte_20.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_20.pdf) | Actividad : Evaluación N°1 | 314 KB · 4p |
-| **RA2** | `GESTION-TRIBUTARIA-2026` | [apunte_21.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_21.pdf) | Actividad : Evaluación N°1 | 409 KB · 4p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [apunte_22.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_22.pdf) | Actividad : Evaluación N°1 | 387 KB · 6p |
-| **General** | `GESTION-TRIBUTARIA-2026` | [apunte_23.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_23.pdf) | Actividad : Evaluación N°1 | 532 KB · 7p |
-| **General** | `GESTION-TRIBUTARIA-2026` | [apunte_24.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_24.pdf) | Actividad : Evaluación N°1 | 1,3 MB · 11p |
-| **RA1** | `GESTION-TRIBUTARIA-2026` | [apunte_25.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_25.pdf) | Actividad : Evaluación N°1 | 513 KB · 6p |
-| **RA3** | `FINANZAS-AVANZADAS-2026` | [Estructura de Capital - Materia.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Estructura%20de%20Capital%20-%20Materia.pdf) | Tema 3 | 871 KB · 55p |
-| **RA1** | `PROYECTOS-2026` | [Trabajo final.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Trabajo%20final.pdf) | LITERATURA | 192 KB · 2p |
+**Última sincronización:** 2026-12-04 16:29 Chile | **Cursos:** 6 | **Al día:** 128 | **Nuevos:** 0
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
