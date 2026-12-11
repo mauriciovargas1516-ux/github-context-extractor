@@ -1,23 +1,16 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-10 01:44 Chile | **Cursos:** 6 | **Al día:** 120 | **Nuevos:** 8
+**Última sincronización:** 2026-12-11 00:57 Chile | **Cursos:** 6 | **Al día:** 133 | **Nuevos:** 1
 
-## Últimas novedades (13)
+## Avisos recientes en texto / Meet
+### PROYECTOS-2026
+- Aquí presentar el carpeta comprimida el informe final en word+excel+otros anexos
+- Este informe debe ser igual al pdf entregado en documento anterior. Debe incorporar en la ultima página si usó IA en algún apartado para su elaboración, en tal caso agregar la(o las) instrucción, pregunta o indicación utilizadas
+
+## Últimas novedades (1)
 | RA | Ramo | Archivo | Módulo | Detalle |
 | :--- | :--- | :--- | :--- | :--- |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [Caso 02-Andes Data Analytics SpA.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Caso%2002-Andes%20Data%20Analytics%20SpA.pdf) | Tema 2 | 110 KB · 2p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [Rubrica Informe Seleccion Regimen Tributario.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Rubrica%20Informe%20Seleccion%20Regimen%20Tributario.pdf) | Tema 2 | 63 KB · 2p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [Rubrica Presentacion Oral.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Rubrica%20Presentacion%20Oral.pdf) | Tema 2 | 81 KB · 2p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [apunte_21.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_21.pdf) | Actividad : Evaluación N°1 | 233 KB · 4p |
-| **General** | `GESTION-TRIBUTARIA-2026` | [apunte_22.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_22.pdf) | Actividad : Evaluación N°1 | 888 KB · 5p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [apunte_23.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_23.pdf) | Actividad : Evaluación N°1 | 314 KB · 4p |
-| **RA2** | `GESTION-TRIBUTARIA-2026` | [apunte_24.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_24.pdf) | Actividad : Evaluación N°1 | 409 KB · 4p |
-| **RA3** | `GESTION-TRIBUTARIA-2026` | [apunte_25.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_25.pdf) | Actividad : Evaluación N°1 | 387 KB · 6p |
-| **General** | `GESTION-TRIBUTARIA-2026` | [apunte_26.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_26.pdf) | Actividad : Evaluación N°1 | 532 KB · 7p |
-| **General** | `GESTION-TRIBUTARIA-2026` | [apunte_27.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_27.pdf) | Actividad : Evaluación N°1 | 1,3 MB · 11p |
-| **RA1** | `GESTION-TRIBUTARIA-2026` | [apunte_28.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/apunte_28.pdf) | Actividad : Evaluación N°1 | 513 KB · 6p |
-| **RA3** | `FINANZAS-AVANZADAS-2026` | [Ejercicio - Estructura de Capital 2.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Ejercicio%20-%20Estructura%20de%20Capital%202.pdf) | Tema 3 | 48 KB · 1p |
-| **RA2** | `PROYECTOS-2026` | [Ejercicio 09,12.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Ejercicio%2009%2C12.pdf) | INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL | 59 KB · 1p |
+| **General** | `PROYECTOS-2026` | [FERTILIZANTE CAPILAR.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/FERTILIZANTE%20CAPILAR.docx) | Trabajos con comentarios | 3,3 MB |
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
@@ -132,12 +125,13 @@
 | **RA3** | [Política de Dividendos.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Pol%C3%ADtica%20de%20Dividendos.pdf) | Tema 3 | 529 KB · 31p |
 
 ### PROYECTOS-2026
-[2026-2SEM] Evaluación Integrada de Proyectos — **General:** 13 · **RA1:** 21 · **RA2:** 6 · [Abrir App](https://proyectos-2026-boqbuffwgsafjmtq7nezgh.streamlit.app/)
+[2026-2SEM] Evaluación Integrada de Proyectos — **General:** 14 · **RA1:** 21 · **RA2:** 6 · [Abrir App](https://proyectos-2026-boqbuffwgsafjmtq7nezgh.streamlit.app/)
 
 | RA | Archivo | Módulo | Info |
 | :--- | :--- | :--- | :--- |
 | **General** | [Evaluación Integrada de Proyectos.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Evaluaci%C3%B3n%20Integrada%20de%20Proyectos.pdf) | INTRODUCCIÓN | 227 KB · 4p |
 | **General** | [Evaluación Social Mangueras rev.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Evaluaci%C3%B3n%20Social%20Mangueras%20rev.docx) | Trabajos con comentarios | 1,8 MB |
+| **General** | [FERTILIZANTE CAPILAR.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/FERTILIZANTE%20CAPILAR.docx) | Trabajos con comentarios | 3,3 MB |
 | **General** | [Ideas de proyectos con comentarios.rar](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Ideas%20de%20proyectos%20con%20comentarios.rar) | TRABAJO | 8,9 MB |
 | **General** | [INFORME PROYECTO PAPEL CIRCULAR REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/INFORME%20PROYECTO%20PAPEL%20CIRCULAR%20REV.docx) | Trabajos con comentarios | 11,6 MB |
 | **General** | [Informe Valorización Cascara de Huevo Rev.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Informe%20Valorizaci%C3%B3n%20Cascara%20de%20Huevo%20Rev.docx) | Trabajos con comentarios | 394 KB |
