@@ -1,16 +1,12 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-11 00:57 Chile | **Cursos:** 6 | **Al día:** 133 | **Nuevos:** 1
+**Última sincronización:** 2026-12-12 00:49 Chile | **Cursos:** 6 | **Al día:** 134 | **Nuevos:** 2
 
-## Avisos recientes en texto / Meet
-### PROYECTOS-2026
-- Aquí presentar el carpeta comprimida el informe final en word+excel+otros anexos
-- Este informe debe ser igual al pdf entregado en documento anterior. Debe incorporar en la ultima página si usó IA en algún apartado para su elaboración, en tal caso agregar la(o las) instrucción, pregunta o indicación utilizadas
-
-## Últimas novedades (1)
+## Últimas novedades (2)
 | RA | Ramo | Archivo | Módulo | Detalle |
 | :--- | :--- | :--- | :--- | :--- |
-| **General** | `PROYECTOS-2026` | [FERTILIZANTE CAPILAR.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/FERTILIZANTE%20CAPILAR.docx) | Trabajos con comentarios | 3,3 MB |
+| **General** | `DESARROLLO-Y-GESTION-TERRITORIAL-2026` | [Programa DGT.pdf](https://github.com/mauriciovargas1516-ux/DESARROLLO-Y-GESTION-TERRITORIAL-2026/blob/main/apuntes_moodle/Programa%20DGT.pdf) | Desarrollo y Gestión Territorial 2026 | 322 KB · 5p |
+| **RA3** | `FINANZAS-AVANZADAS-2026` | [Ejercicios adicionales para estudio.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Ejercicios%20adicionales%20para%20estudio.pdf) | Tema 3 | 107 KB · 3p |
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
@@ -48,11 +44,12 @@
 | **RA3** | [Rubrica Presentacion Oral.pdf](https://github.com/mauriciovargas1516-ux/GESTION-TRIBUTARIA-2026/blob/main/apuntes_moodle/Rubrica%20Presentacion%20Oral.pdf) | Tema 2 | 81 KB · 2p |
 
 ### DESARROLLO-Y-GESTION-TERRITORIAL-2026
-[2026-2SEM] Desarrollo y Gestión Territorial — **General:** 1 · **RA1:** 20 · **RA2:** 17 · [Abrir App](https://desarrollo-y-gestion-territorial-2026-azi4k3liecm2g45r97lkff.streamlit.app/)
+[2026-2SEM] Desarrollo y Gestión Territorial — **General:** 2 · **RA1:** 20 · **RA2:** 17 · [Abrir App](https://desarrollo-y-gestion-territorial-2026-azi4k3liecm2g45r97lkff.streamlit.app/)
 
 | RA | Archivo | Módulo | Info |
 | :--- | :--- | :--- | :--- |
 | **General** | [Autoresas.pdf](https://github.com/mauriciovargas1516-ux/DESARROLLO-Y-GESTION-TERRITORIAL-2026/blob/main/apuntes_moodle/Autoresas.pdf) | II. Espacio geográfico y economía. | 3,4 MB · 16p |
+| **General** | [Programa DGT.pdf](https://github.com/mauriciovargas1516-ux/DESARROLLO-Y-GESTION-TERRITORIAL-2026/blob/main/apuntes_moodle/Programa%20DGT.pdf) | Desarrollo y Gestión Territorial 2026 | 322 KB · 5p |
 | **RA1** | [00 Datos Base.xlsx](https://github.com/mauriciovargas1516-ux/DESARROLLO-Y-GESTION-TERRITORIAL-2026/blob/main/apuntes_moodle/00%20Datos%20Base.xlsx) | I. Crecimiento económico de los territorios. | 10 KB |
 | **RA1** | [01 Desarrollo y Crecimiento Económico.pdf](https://github.com/mauriciovargas1516-ux/DESARROLLO-Y-GESTION-TERRITORIAL-2026/blob/main/apuntes_moodle/01%20Desarrollo%20y%20Crecimiento%20Econ%C3%B3mico.pdf) | I. Crecimiento económico de los territorios. | 1,6 MB · 14p |
 | **RA1** | [02 SILVA 2005 Desarrollo económico local y competitividad territorial.pdf](https://github.com/mauriciovargas1516-ux/DESARROLLO-Y-GESTION-TERRITORIAL-2026/blob/main/apuntes_moodle/02%20SILVA%202005%20Desarrollo%20econ%C3%B3mico%20local%20y%20competitividad%20territorial.pdf) | I. Crecimiento económico de los territorios. | 175 KB · 20p |
@@ -92,7 +89,7 @@
 | **RA2** | [Unidad 6 Ponderar indice de desarrollo.pdf](https://github.com/mauriciovargas1516-ux/DESARROLLO-Y-GESTION-TERRITORIAL-2026/blob/main/apuntes_moodle/Unidad%206%20Ponderar%20indice%20de%20desarrollo.pdf) | VI. Indicadores de Desarrollo | 530 KB · 4p |
 
 ### FINANZAS-AVANZADAS-2026
-[2026-2SEM] Finanzas Avanzadas — **General:** 5 · **RA1:** 10 · **RA2:** 5 · **RA3:** 7 · [Abrir App](https://finanzas-avanzadas-2026-nxvqzsfrrtgu9e92javcli.streamlit.app/)
+[2026-2SEM] Finanzas Avanzadas — **General:** 5 · **RA1:** 10 · **RA2:** 5 · **RA3:** 8 · [Abrir App](https://finanzas-avanzadas-2026-nxvqzsfrrtgu9e92javcli.streamlit.app/)
 
 | RA | Archivo | Módulo | Info |
 | :--- | :--- | :--- | :--- |
@@ -118,6 +115,7 @@
 | **RA2** | [RA 2 - Inversión en Activos Reales.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/RA%202%20-%20Inversi%C3%B3n%20en%20Activos%20Reales.pdf) | Tema 2 | 710 KB · 48p |
 | **RA3** | [Ejercicio - Estructura de Capital 2.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Ejercicio%20-%20Estructura%20de%20Capital%202.pdf) | Tema 3 | 48 KB · 1p |
 | **RA3** | [Ejercicio estructura de capital - Empresa ProRunner.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Ejercicio%20estructura%20de%20capital%20-%20Empresa%20ProRunner.pdf) | Tema 3 | 33 KB · 1p |
+| **RA3** | [Ejercicios adicionales para estudio.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Ejercicios%20adicionales%20para%20estudio.pdf) | Tema 3 | 107 KB · 3p |
 | **RA3** | [Ejercicios de valoración - RA 3.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Ejercicios%20de%20valoraci%C3%B3n%20-%20RA%203.pdf) | Tema 3 | 56 KB · 2p |
 | **RA3** | [Estructura de Capital - Materia.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Estructura%20de%20Capital%20-%20Materia.pdf) | Tema 3 | 871 KB · 55p |
 | **RA3** | [Formulario RA 3 - Finanzas - Estructura de Capital.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Formulario%20RA%203%20-%20Finanzas%20-%20Estructura%20de%20Capital.pdf) | Tema 3 | 79 KB · 1p |
