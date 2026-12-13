@@ -1,12 +1,6 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-12 00:49 Chile | **Cursos:** 6 | **Al día:** 134 | **Nuevos:** 2
-
-## Últimas novedades (2)
-| RA | Ramo | Archivo | Módulo | Detalle |
-| :--- | :--- | :--- | :--- | :--- |
-| **General** | `DESARROLLO-Y-GESTION-TERRITORIAL-2026` | [Programa DGT.pdf](https://github.com/mauriciovargas1516-ux/DESARROLLO-Y-GESTION-TERRITORIAL-2026/blob/main/apuntes_moodle/Programa%20DGT.pdf) | Desarrollo y Gestión Territorial 2026 | 322 KB · 5p |
-| **RA3** | `FINANZAS-AVANZADAS-2026` | [Ejercicios adicionales para estudio.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Ejercicios%20adicionales%20para%20estudio.pdf) | Tema 3 | 107 KB · 3p |
+**Última sincronización:** 2026-12-12 23:26 Chile | **Cursos:** 6 | **Al día:** 136 | **Nuevos:** 0
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
