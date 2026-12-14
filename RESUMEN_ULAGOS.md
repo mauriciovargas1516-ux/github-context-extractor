@@ -1,6 +1,11 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-12 23:26 Chile | **Cursos:** 6 | **Al día:** 136 | **Nuevos:** 0
+**Última sincronización:** 2026-12-13 23:13 Chile | **Cursos:** 6 | **Al día:** 136 | **Nuevos:** 1
+
+## Últimas novedades (1)
+| RA | Ramo | Archivo | Módulo | Detalle |
+| :--- | :--- | :--- | :--- | :--- |
+| **RA3** | `FINANZAS-AVANZADAS-2026` | [Formulario RA3 actualizado - Finanzas.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Formulario%20RA3%20actualizado%20-%20Finanzas.pdf) | Tema 3 | 97 KB · 1p |
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
@@ -83,7 +88,7 @@
 | **RA2** | [Unidad 6 Ponderar indice de desarrollo.pdf](https://github.com/mauriciovargas1516-ux/DESARROLLO-Y-GESTION-TERRITORIAL-2026/blob/main/apuntes_moodle/Unidad%206%20Ponderar%20indice%20de%20desarrollo.pdf) | VI. Indicadores de Desarrollo | 530 KB · 4p |
 
 ### FINANZAS-AVANZADAS-2026
-[2026-2SEM] Finanzas Avanzadas — **General:** 5 · **RA1:** 10 · **RA2:** 5 · **RA3:** 8 · [Abrir App](https://finanzas-avanzadas-2026-nxvqzsfrrtgu9e92javcli.streamlit.app/)
+[2026-2SEM] Finanzas Avanzadas — **General:** 5 · **RA1:** 10 · **RA2:** 5 · **RA3:** 9 · [Abrir App](https://finanzas-avanzadas-2026-nxvqzsfrrtgu9e92javcli.streamlit.app/)
 
 | RA | Archivo | Módulo | Info |
 | :--- | :--- | :--- | :--- |
@@ -113,6 +118,7 @@
 | **RA3** | [Ejercicios de valoración - RA 3.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Ejercicios%20de%20valoraci%C3%B3n%20-%20RA%203.pdf) | Tema 3 | 56 KB · 2p |
 | **RA3** | [Estructura de Capital - Materia.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Estructura%20de%20Capital%20-%20Materia.pdf) | Tema 3 | 871 KB · 55p |
 | **RA3** | [Formulario RA 3 - Finanzas - Estructura de Capital.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Formulario%20RA%203%20-%20Finanzas%20-%20Estructura%20de%20Capital.pdf) | Tema 3 | 79 KB · 1p |
+| **RA3** | [Formulario RA3 actualizado - Finanzas.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Formulario%20RA3%20actualizado%20-%20Finanzas.pdf) | Tema 3 | 97 KB · 1p |
 | **RA3** | [Guía de estudio - RA 3.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Gu%C3%ADa%20de%20estudio%20-%20RA%203.pdf) | Tema 3 | 75 KB · 2p |
 | **RA3** | [Política de Dividendos.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Pol%C3%ADtica%20de%20Dividendos.pdf) | Tema 3 | 529 KB · 31p |
 
