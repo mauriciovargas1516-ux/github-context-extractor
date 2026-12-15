@@ -1,11 +1,6 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-13 23:13 Chile | **Cursos:** 6 | **Al día:** 136 | **Nuevos:** 1
-
-## Últimas novedades (1)
-| RA | Ramo | Archivo | Módulo | Detalle |
-| :--- | :--- | :--- | :--- | :--- |
-| **RA3** | `FINANZAS-AVANZADAS-2026` | [Formulario RA3 actualizado - Finanzas.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Formulario%20RA3%20actualizado%20-%20Finanzas.pdf) | Tema 3 | 97 KB · 1p |
+**Última sincronización:** 2026-12-15 05:04 Chile | **Cursos:** 6 | **Al día:** 137 | **Nuevos:** 0
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
