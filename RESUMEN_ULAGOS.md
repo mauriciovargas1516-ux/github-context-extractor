@@ -1,6 +1,18 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-16 01:53 Chile | **Cursos:** 6 | **Al día:** 137 | **Nuevos:** 0
+**Última sincronización:** 2026-12-16 17:04 Chile | **Cursos:** 6 | **Al día:** 137 | **Nuevos:** 1
+
+## Avisos recientes en texto / Meet
+### PROYECTOS-2026
+- obligatoria la asistencia
+- de al menos todas/as los/as integrantes de los 5
+- grupos
+- desde las 11:00hrs
+
+## Últimas novedades (1)
+| RA | Ramo | Archivo | Módulo | Detalle |
+| :--- | :--- | :--- | :--- | :--- |
+| **General** | `PROYECTOS-2026` | [Libro2.xlsx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Libro2.xlsx) | LITERATURA | 9 KB |
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
@@ -118,7 +130,7 @@
 | **RA3** | [Política de Dividendos.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Pol%C3%ADtica%20de%20Dividendos.pdf) | Tema 3 | 529 KB · 31p |
 
 ### PROYECTOS-2026
-[2026-2SEM] Evaluación Integrada de Proyectos — **General:** 14 · **RA1:** 21 · **RA2:** 6 · [Abrir App](https://proyectos-2026-boqbuffwgsafjmtq7nezgh.streamlit.app/)
+[2026-2SEM] Evaluación Integrada de Proyectos — **General:** 15 · **RA1:** 21 · **RA2:** 6 · [Abrir App](https://proyectos-2026-boqbuffwgsafjmtq7nezgh.streamlit.app/)
 
 | RA | Archivo | Módulo | Info |
 | :--- | :--- | :--- | :--- |
@@ -128,6 +140,7 @@
 | **General** | [Ideas de proyectos con comentarios.rar](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Ideas%20de%20proyectos%20con%20comentarios.rar) | TRABAJO | 8,9 MB |
 | **General** | [INFORME PROYECTO PAPEL CIRCULAR REV.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/INFORME%20PROYECTO%20PAPEL%20CIRCULAR%20REV.docx) | Trabajos con comentarios | 11,6 MB |
 | **General** | [Informe Valorización Cascara de Huevo Rev.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Informe%20Valorizaci%C3%B3n%20Cascara%20de%20Huevo%20Rev.docx) | Trabajos con comentarios | 394 KB |
+| **General** | [Libro2.xlsx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Libro2.xlsx) | LITERATURA | 9 KB |
 | **General** | [Notas.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Notas.pdf) | NOTAS | 246 KB · 1p |
 | **General** | [Pauta para el proyecto.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Pauta%20para%20el%20proyecto.pdf) | LITERATURA | 195 KB · 1p |
 | **General** | [Proyecto Aceite.docx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Proyecto%20Aceite.docx) | Trabajos con comentarios | 5,2 MB |
