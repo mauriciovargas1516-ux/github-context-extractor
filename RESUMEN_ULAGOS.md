@@ -1,18 +1,6 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-16 17:04 Chile | **Cursos:** 6 | **Al día:** 137 | **Nuevos:** 1
-
-## Avisos recientes en texto / Meet
-### PROYECTOS-2026
-- obligatoria la asistencia
-- de al menos todas/as los/as integrantes de los 5
-- grupos
-- desde las 11:00hrs
-
-## Últimas novedades (1)
-| RA | Ramo | Archivo | Módulo | Detalle |
-| :--- | :--- | :--- | :--- | :--- |
-| **General** | `PROYECTOS-2026` | [Libro2.xlsx](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Libro2.xlsx) | LITERATURA | 9 KB |
+**Última sincronización:** 2026-12-16 23:54 Chile | **Cursos:** 6 | **Al día:** 138 | **Nuevos:** 0
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
