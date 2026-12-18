@@ -1,6 +1,15 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-17 22:49 Chile | **Cursos:** 6 | **Al día:** 138 | **Nuevos:** 0
+**Última sincronización:** 2026-12-18 04:24 Chile | **Cursos:** 6 | **Al día:** 138 | **Nuevos:** 0
+
+## Avisos recientes en texto / Meet
+### DESARROLLO-Y-GESTION-TERRITORIAL-2026
+- [TACHADO: Martes 24 de noviembre (Control-caso)]
+- [TACHADO: Martes 1 de diciembre (Control-caso)]
+- [TACHADO: VIERNES 4 DE DICIEMBRE]
+- [TACHADO: Lunes 14 y martes 15 de diciembre (Evaluación Producto RA2)]
+- PARTE I
+- PARTE II Producto RA2 - martes 22 de diciembre
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
