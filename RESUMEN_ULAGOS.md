@@ -1,11 +1,6 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-23 14:38 Chile | **Cursos:** 6 | **Al día:** 139 | **Nuevos:** 1
-
-## Últimas novedades (1)
-| RA | Ramo | Archivo | Módulo | Detalle |
-| :--- | :--- | :--- | :--- | :--- |
-| **RA1** | `PROYECTOS-2026` | [Notas Producto RA_2.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Notas%20Producto%20RA_2.pdf) | LITERATURA | 223 KB · 3p |
+**Última sincronización:** 2026-12-23 20:52 Chile | **Cursos:** 6 | **Al día:** 140 | **Nuevos:** 0
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
