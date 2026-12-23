@@ -1,6 +1,11 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-23 04:57 Chile | **Cursos:** 6 | **Al día:** 139 | **Nuevos:** 0
+**Última sincronización:** 2026-12-23 14:38 Chile | **Cursos:** 6 | **Al día:** 139 | **Nuevos:** 1
+
+## Últimas novedades (1)
+| RA | Ramo | Archivo | Módulo | Detalle |
+| :--- | :--- | :--- | :--- | :--- |
+| **RA1** | `PROYECTOS-2026` | [Notas Producto RA_2.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Notas%20Producto%20RA_2.pdf) | LITERATURA | 223 KB · 3p |
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
@@ -118,7 +123,7 @@
 | **RA3** | [Política de Dividendos.pdf](https://github.com/mauriciovargas1516-ux/FINANZAS-AVANZADAS-2026/blob/main/apuntes_moodle/Pol%C3%ADtica%20de%20Dividendos.pdf) | Tema 3 | 529 KB · 31p |
 
 ### PROYECTOS-2026
-[2026-2SEM] Evaluación Integrada de Proyectos — **General:** 15 · **RA1:** 21 · **RA2:** 7 · [Abrir App](https://proyectos-2026-boqbuffwgsafjmtq7nezgh.streamlit.app/)
+[2026-2SEM] Evaluación Integrada de Proyectos — **General:** 15 · **RA1:** 22 · **RA2:** 7 · [Abrir App](https://proyectos-2026-boqbuffwgsafjmtq7nezgh.streamlit.app/)
 
 | RA | Archivo | Módulo | Info |
 | :--- | :--- | :--- | :--- |
@@ -151,6 +156,7 @@
 | **RA1** | [METODOLOGIA-GENERAL-2025.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/METODOLOGIA-GENERAL-2025.pdf) | TRABAJO | 10,8 MB · 78p |
 | **RA1** | [Metodologia_GIRS_vf.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Metodologia_GIRS_vf.pdf) | TRABAJO | 2,4 MB · 106p |
 | **RA1** | [notas producto RA1.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/notas%20producto%20RA1.pdf) | NOTAS | 92 KB · 1p |
+| **RA1** | [Notas Producto RA_2.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Notas%20Producto%20RA_2.pdf) | LITERATURA | 223 KB · 3p |
 | **RA1** | [Precios-Sociales-2026.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Precios-Sociales-2026.pdf) | LITERATURA | 819 KB · 20p |
 | **RA1** | [Presentación_2.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Presentaci%C3%B3n_2.pdf) | SISTEMA NACIONAL DE INVERSIONES | 590 KB · 23p |
 | **RA1** | [Proceso2 RA1.pdf](https://github.com/mauriciovargas1516-ux/PROYECTOS-2026/blob/main/apuntes_moodle/Proceso2%20RA1.pdf) | NOTAS | 236 KB · 3p |
