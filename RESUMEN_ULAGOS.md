@@ -1,6 +1,6 @@
 # Radar ULagos Virtual — Resumen por RA
 
-**Última sincronización:** 2026-12-24 14:28 Chile | **Cursos:** 6 | **Al día:** 140 | **Nuevos:** 0
+**Última sincronización:** 2026-12-24 20:49 Chile | **Cursos:** 6 | **Al día:** 140 | **Nuevos:** 0
 
 ## Mapa completo por Asignatura y RA
 ### GESTION-TRIBUTARIA-2026
